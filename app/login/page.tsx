@@ -3,6 +3,8 @@ import LoginForm from "./LoginForm";
 import LoginCarousel from "./LoginCarousel";
 import { getCurrentUser } from "@/actions/getCurrentUser";
 
+export const dynamic = "force-dynamic";
+
 const Login = async () => {
   const currentUser = await getCurrentUser();
 

@@ -156,3 +156,4 @@ echo " Admin portal:    http://$SERVER_IP/login"
 echo " Admin Email:     kirugjames@gmail.com"
 echo " Admin Password:  Admin@254!"
 echo "=========================================================="
+

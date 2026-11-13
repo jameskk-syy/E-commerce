@@ -6,6 +6,8 @@ import Container from "@/app/components/Container";
 import getOrderById from "@/actions/getOrderById";
 import NullData from "@/app/components/NullData";
 
+export const dynamic = "force-dynamic";
+
 interface IParams {
   orderId?: string;
 }

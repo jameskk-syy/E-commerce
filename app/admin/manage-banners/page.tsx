@@ -2,6 +2,7 @@ import React from "react";
 import prisma from "@/libs/prismadb";
 import ManageBannersClient from "./ManageBannersClient";
 
+export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 const ManageBannersPage = async () => {

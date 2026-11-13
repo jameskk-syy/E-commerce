@@ -11,6 +11,8 @@ import moment from "moment";
 import { FiArrowRight, FiPackage, FiPhone, FiCheck, FiClock, FiAlertTriangle } from "react-icons/fi";
 import { MdDone, MdAccessTimeFilled, MdDeliveryDining } from "react-icons/md";
 
+export const dynamic = "force-dynamic";
+
 const Admin = async () => {
   const products = await getProducts({ category: null });
   const orders = await getOrders();

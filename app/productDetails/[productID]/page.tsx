@@ -8,6 +8,8 @@ import AddRating from "../AddRating";
 import { getCurrentUser } from "@/actions/getCurrentUser";
 import Link from "next/link";
 
+export const dynamic = "force-dynamic";
+
 interface IParams {
   productID?: string;
 }

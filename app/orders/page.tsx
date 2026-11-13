@@ -4,6 +4,8 @@ import { getCurrentUser } from "@/actions/getCurrentUser";
 import NullData from "@/app/components/NullData";
 import getOrdersByUserId from "@/actions/getOrdersByUserId";
 
+export const dynamic = "force-dynamic";
+
 const Orders = async () => {
   const currentUser = await getCurrentUser();
 
