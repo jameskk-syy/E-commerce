@@ -42,8 +42,8 @@ const SelectColors: React.FC<SelectColorsProps> = ({
   }, []);
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-1 overflow-y-auto border-b-[1.2px] border-slate-200 items-center p-2">
-      <div className="flex flex-row gap-2 items-center h-[60px]">
+    <div className="grid grid-cols-1 rounded-lg border border-zinc-200 items-center px-2.5 py-1">
+      <div className="flex flex-row gap-2 items-center min-h-[40px] text-sm">
         <input
           id={item.color}
           type="checkbox"

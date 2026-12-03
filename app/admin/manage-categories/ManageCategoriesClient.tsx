@@ -156,24 +156,24 @@ const ManageCategoriesClient: React.FC<ManageCategoriesClientProps> = ({
   };
 
   return (
-    <div className="w-full space-y-6">
+    <div className="w-full space-y-3 sm:space-y-6">
       {/* Header Banner */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-zinc-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 pb-3 sm:pb-6 border-b border-surface-line">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="w-2.5 h-2.5 rounded-full bg-indigo-600 animate-pulse" />
-            <h1 className="text-xl sm:text-2xl font-black text-zinc-950 tracking-tight">
+            <span className="w-2.5 h-2.5 rounded-full bg-brand animate-pulse" />
+            <h1 className="text-xl sm:text-2xl font-extrabold text-ink tracking-tight">
               Category Management
             </h1>
           </div>
-          <p className="text-xs text-zinc-500 font-medium">
+          <p className="hidden sm:block text-xs text-ink-muted font-medium">
             Organize products into dynamic store departments and navigation taxonomies with 8-per-page backend pagination.
           </p>
         </div>
 
         <button
           onClick={() => setIsDialogOpen(true)}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-zinc-950 text-white font-bold text-xs hover:bg-zinc-800 transition shadow-sm active:scale-95 cursor-pointer shrink-0"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand text-white font-bold text-xs hover:bg-brand-800 transition shadow-sm active:scale-95 cursor-pointer shrink-0"
         >
           <MdAdd className="text-base" />
           <span>Add New Category</span>
@@ -181,94 +181,94 @@ const ManageCategoriesClient: React.FC<ManageCategoriesClientProps> = ({
       </div>
 
       {/* KPI Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white p-5 rounded-2xl border border-zinc-200/80 shadow-xs">
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-[11px] font-bold text-zinc-500 uppercase tracking-wider">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-4">
+        <div className="bg-white p-3 sm:p-5 rounded-2xl border border-surface-line/80 shadow-xs min-w-0">
+          <div className="flex items-center justify-between gap-1 mb-1.5 sm:mb-3">
+            <span className="text-[10px] sm:text-[11px] font-bold text-ink-muted uppercase tracking-wider leading-tight">
               Total Categories
             </span>
-            <div className="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
+            <div className="hidden sm:flex w-8 h-8 rounded-lg bg-brand-50 text-brand flex items-center justify-center">
               <MdCategory className="text-lg" />
             </div>
           </div>
-          <div className="text-2xl font-black text-zinc-950">
+          <div className="text-xl sm:text-2xl font-extrabold text-ink">
             {stats.totalCategories}
           </div>
-          <span className="text-[11px] text-zinc-400 mt-1 block">
+          <span className="hidden sm:block text-[11px] text-ink-muted mt-1">
             Configured store departments
           </span>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-zinc-200/80 shadow-xs">
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-[11px] font-bold text-zinc-500 uppercase tracking-wider">
+        <div className="bg-white p-3 sm:p-5 rounded-2xl border border-surface-line/80 shadow-xs min-w-0">
+          <div className="flex items-center justify-between gap-1 mb-1.5 sm:mb-3">
+            <span className="text-[10px] sm:text-[11px] font-bold text-ink-muted uppercase tracking-wider leading-tight">
               Cataloged Products
             </span>
-            <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+            <div className="hidden sm:flex w-8 h-8 rounded-lg bg-brand-50 text-brand flex items-center justify-center">
               <MdLayers className="text-lg" />
             </div>
           </div>
-          <div className="text-2xl font-black text-zinc-950">
+          <div className="text-xl sm:text-2xl font-extrabold text-ink">
             {stats.totalAssignedProducts}
           </div>
-          <span className="text-[11px] text-emerald-600 font-bold mt-1 block">
+          <span className="hidden sm:block text-[11px] text-brand font-bold mt-1">
             Items assigned across categories
           </span>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-zinc-200/80 shadow-xs">
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-[11px] font-bold text-zinc-500 uppercase tracking-wider">
+        <div className="bg-white p-3 sm:p-5 rounded-2xl border border-surface-line/80 shadow-xs min-w-0">
+          <div className="flex items-center justify-between gap-1 mb-1.5 sm:mb-3">
+            <span className="text-[10px] sm:text-[11px] font-bold text-ink-muted uppercase tracking-wider leading-tight">
               Active In Store
             </span>
-            <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+            <div className="hidden sm:flex w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
               <MdCheckCircle className="text-lg" />
             </div>
           </div>
-          <div className="text-2xl font-black text-zinc-950">
+          <div className="text-xl sm:text-2xl font-extrabold text-ink">
             {stats.inUseCount}
           </div>
-          <span className="text-[11px] text-zinc-400 mt-1 block">
+          <span className="hidden sm:block text-[11px] text-ink-muted mt-1">
             Categories with ≥ 1 live product
           </span>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-zinc-200/80 shadow-xs">
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-[11px] font-bold text-zinc-500 uppercase tracking-wider">
+        <div className="bg-white p-3 sm:p-5 rounded-2xl border border-surface-line/80 shadow-xs min-w-0">
+          <div className="flex items-center justify-between gap-1 mb-1.5 sm:mb-3">
+            <span className="text-[10px] sm:text-[11px] font-bold text-ink-muted uppercase tracking-wider leading-tight">
               Empty Categories
             </span>
-            <div className="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
+            <div className="hidden sm:flex w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
               <MdFolderOpen className="text-lg" />
             </div>
           </div>
-          <div className="text-2xl font-black text-zinc-950">
+          <div className="text-xl sm:text-2xl font-extrabold text-ink">
             {stats.emptyCount}
           </div>
-          <span className="text-[11px] text-amber-600 font-medium mt-1 block">
+          <span className="hidden sm:block text-[11px] text-amber-600 font-medium mt-1">
             Awaiting product associations
           </span>
         </div>
       </div>
 
       {/* Main Table Card */}
-      <div className="bg-white rounded-2xl border border-zinc-200/80 shadow-xs overflow-hidden">
+      <div className="bg-white rounded-2xl border border-surface-line/80 shadow-xs overflow-hidden">
         {/* Table Top Controls */}
-        <div className="p-4 sm:p-5 border-b border-zinc-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="p-4 sm:p-5 border-b border-surface-field flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="relative w-full sm:w-80">
-            <MdSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 text-base" />
+            <MdSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-muted text-base" />
             <input
               type="text"
               placeholder="Search category name or ID..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 bg-zinc-50 border border-zinc-200 rounded-xl text-xs text-zinc-900 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition"
+              className="w-full pl-10 pr-4 py-2 bg-surface border border-surface-line rounded-xl text-xs text-ink focus:outline-hidden focus:ring-2 focus:ring-brand/20 focus:border-brand transition"
             />
           </div>
 
-          <div className="text-xs text-zinc-500 font-semibold flex items-center gap-1.5 self-end sm:self-auto">
+          <div className="text-xs text-ink-muted font-semibold flex items-center gap-1.5 self-end sm:self-auto">
             <span>Showing</span>
-            <span className="px-2 py-0.5 rounded-md bg-zinc-100 text-zinc-800 font-mono font-bold">
+            <span className="px-2 py-0.5 rounded-md bg-surface-field text-ink font-mono font-bold">
               {categories.length}
             </span>
             <span>of {totalCount} categories</span>
@@ -279,27 +279,27 @@ const ManageCategoriesClient: React.FC<ManageCategoriesClientProps> = ({
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-zinc-50/70 border-b border-zinc-100 text-[11px] font-bold text-zinc-500 uppercase tracking-wider">
-                <th className="py-3.5 px-5">Category Name</th>
-                <th className="py-3.5 px-5">Department ID</th>
-                <th className="py-3.5 px-5">Products Linked</th>
-                <th className="py-3.5 px-5">Created Date</th>
-                <th className="py-3.5 px-5 text-right">Actions</th>
+              <tr className="bg-surface/70 border-b border-surface-field text-[11px] font-bold text-ink-muted uppercase tracking-wider">
+                <th className="py-3 px-3 sm:py-3.5 sm:px-5">Category Name</th>
+                <th className="hidden md:table-cell py-3 px-3 sm:py-3.5 sm:px-5">Department ID</th>
+                <th className="py-3 px-3 sm:py-3.5 sm:px-5">Products Linked</th>
+                <th className="hidden md:table-cell py-3 px-3 sm:py-3.5 sm:px-5">Created Date</th>
+                <th className="py-3 px-3 sm:py-3.5 sm:px-5 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-zinc-100 text-xs">
+            <tbody className="divide-y divide-surface-field text-xs">
               {loading && categories.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="py-14 text-center text-zinc-400">
-                    <span className="w-6 h-6 border-2 border-indigo-600/30 border-t-indigo-600 rounded-full animate-spin inline-block mb-2" />
-                    <p className="font-bold text-zinc-600 text-xs">Loading categories...</p>
+                  <td colSpan={5} className="py-14 text-center text-ink-muted">
+                    <span className="w-6 h-6 border-2 border-brand/30 border-t-brand rounded-full animate-spin inline-block mb-2" />
+                    <p className="font-bold text-ink-soft text-xs">Loading categories...</p>
                   </td>
                 </tr>
               ) : categories.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="py-12 text-center text-zinc-400">
-                    <MdFolderOpen className="mx-auto text-4xl mb-2 text-zinc-300" />
-                    <p className="font-bold text-zinc-600">No categories found</p>
+                  <td colSpan={5} className="py-12 text-center text-ink-muted">
+                    <MdFolderOpen className="mx-auto text-4xl mb-2 text-surface-strong" />
+                    <p className="font-bold text-ink-soft">No categories found</p>
                     <p className="text-[11px] mt-0.5">
                       {searchTerm
                         ? "Try adjusting your search criteria"
@@ -320,34 +320,34 @@ const ManageCategoriesClient: React.FC<ManageCategoriesClientProps> = ({
                   return (
                     <tr
                       key={cat.id}
-                      className="hover:bg-zinc-50/60 transition group"
+                      className="hover:bg-surface/60 transition group"
                     >
-                      <td className="py-4 px-5">
+                      <td className="py-3 px-3 sm:py-4 sm:px-5">
                         <div className="flex items-center gap-3">
-                          <div className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-sm shrink-0 border border-indigo-100">
+                          <div className="w-9 h-9 rounded-xl bg-brand-50 text-brand flex items-center justify-center font-bold text-sm shrink-0 border border-brand-100">
                             {cat.name.slice(0, 2).toUpperCase()}
                           </div>
                           <div>
-                            <span className="font-extrabold text-zinc-950 text-sm block">
+                            <span className="font-extrabold text-ink text-sm block">
                               {cat.name}
                             </span>
-                            <span className="text-[10px] text-zinc-400">
+                            <span className="text-[10px] text-ink-muted">
                               Direct store filter key
                             </span>
                           </div>
                         </div>
                       </td>
 
-                      <td className="py-4 px-5 font-mono text-[11px] text-zinc-500">
+                      <td className="hidden md:table-cell py-3 px-3 sm:py-4 sm:px-5 font-mono text-[11px] text-ink-muted">
                         {cat.id.slice(0, 12)}...
                       </td>
 
-                      <td className="py-4 px-5">
+                      <td className="py-3 px-3 sm:py-4 sm:px-5">
                         <span
                           className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-bold text-[11px] ${
                             cat.productCount > 0
-                              ? "bg-emerald-50 text-emerald-700 border border-emerald-200/60"
-                              : "bg-zinc-100 text-zinc-600 border border-zinc-200"
+                              ? "bg-brand-50 text-brand-800 border border-brand-200/60"
+                              : "bg-surface-field text-ink-soft border border-surface-line"
                           }`}
                         >
                           <MdLocalOffer className="text-xs" />
@@ -357,17 +357,17 @@ const ManageCategoriesClient: React.FC<ManageCategoriesClientProps> = ({
                         </span>
                       </td>
 
-                      <td className="py-4 px-5 text-zinc-600 font-medium">
+                      <td className="hidden md:table-cell py-3 px-3 sm:py-4 sm:px-5 text-ink-soft font-medium">
                         {dateStr}
                       </td>
 
-                      <td className="py-4 px-5 text-right">
+                      <td className="py-3 px-3 sm:py-4 sm:px-5 text-right">
                         <button
                           onClick={() =>
                             handleDeleteCategory(cat.id, cat.name, cat.productCount)
                           }
                           disabled={deletingId === cat.id}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-rose-600 hover:bg-rose-50 border border-transparent hover:border-rose-200 transition text-xs font-bold cursor-pointer disabled:opacity-50"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sale hover:bg-sale-100 border border-transparent hover:border-[#F3CDB4] transition text-xs font-bold cursor-pointer disabled:opacity-50"
                           title="Delete Category"
                         >
                           <MdDelete className="text-base" />
@@ -395,25 +395,25 @@ const ManageCategoriesClient: React.FC<ManageCategoriesClientProps> = ({
 
       {/* Dialog / Modal: Add New Category */}
       {isDialogOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in duration-150">
-          <div className="bg-white w-full max-w-md rounded-3xl p-6 sm:p-7 shadow-2xl border border-zinc-200 flex flex-col">
-            <div className="flex items-center justify-between pb-4 border-b border-zinc-100 mb-5">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/50 backdrop-blur-xs animate-in fade-in duration-150">
+          <div className="bg-white w-full max-w-md rounded-2xl p-6 sm:p-7 shadow-2xl border border-surface-line flex flex-col">
+            <div className="flex items-center justify-between pb-4 border-b border-surface-field mb-5">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                <div className="w-8 h-8 rounded-xl bg-brand-50 text-brand flex items-center justify-center">
                   <MdCategory className="text-lg" />
                 </div>
                 <div>
-                  <h3 className="font-extrabold text-base text-zinc-950">
+                  <h3 className="font-extrabold text-base text-ink">
                     Add Store Category
                   </h3>
-                  <p className="text-[11px] text-zinc-400">
+                  <p className="text-[11px] text-ink-muted">
                     Create a new catalog taxonomy department
                   </p>
                 </div>
               </div>
               <button
                 onClick={() => setIsDialogOpen(false)}
-                className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-zinc-100 text-zinc-400 hover:text-zinc-700 transition"
+                className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-surface-field text-ink-muted hover:text-ink-soft transition"
               >
                 <MdClose className="text-lg" />
               </button>
@@ -421,8 +421,8 @@ const ManageCategoriesClient: React.FC<ManageCategoriesClientProps> = ({
 
             <form onSubmit={handleCreateCategory} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-zinc-800 mb-1.5">
-                  Category Name <span className="text-rose-500">*</span>
+                <label className="block text-xs font-bold text-ink mb-1.5">
+                  Category Name <span className="text-sale">*</span>
                 </label>
                 <input
                   type="text"
@@ -431,25 +431,25 @@ const ManageCategoriesClient: React.FC<ManageCategoriesClientProps> = ({
                   onChange={(e) => setNewCategoryName(e.target.value)}
                   required
                   autoFocus
-                  className="w-full px-3.5 py-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-xs font-medium text-zinc-900 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition"
+                  className="w-full px-3.5 py-2.5 bg-surface border border-surface-line rounded-xl text-xs font-medium text-ink focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-brand/20 focus:border-brand transition"
                 />
-                <p className="text-[10px] text-zinc-400 mt-1.5 leading-normal">
+                <p className="text-[10px] text-ink-muted mt-1.5 leading-normal">
                   Products in the catalog can be categorized under this name for instant customer filtering and storefront discovery.
                 </p>
               </div>
 
-              <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-zinc-100">
+              <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-surface-field">
                 <button
                   type="button"
                   onClick={() => setIsDialogOpen(false)}
-                  className="px-4 py-2 rounded-xl text-xs font-bold text-zinc-600 hover:bg-zinc-100 transition cursor-pointer"
+                  className="px-4 py-2 rounded-xl text-xs font-bold text-ink-soft hover:bg-surface-field transition cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-5 py-2 rounded-xl text-xs font-bold bg-zinc-950 hover:bg-zinc-800 text-white transition disabled:opacity-50 flex items-center gap-2 cursor-pointer shadow-sm"
+                  className="px-5 py-2 rounded-xl text-xs font-bold bg-brand hover:bg-brand-800 text-white transition disabled:opacity-50 flex items-center gap-2 cursor-pointer shadow-sm"
                 >
                   {isSubmitting && (
                     <span className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" />

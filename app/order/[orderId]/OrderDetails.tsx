@@ -65,33 +65,33 @@ const OrderDetails: React.FC<OrderDetailsProps> = ({ order }) => {
       <div className="mb-6">
         <Link
           href="/orders"
-          className="text-xs font-semibold text-zinc-500 hover:text-zinc-950 inline-flex items-center gap-1.5 mb-3 transition"
+          className="text-xs font-semibold text-ink-muted hover:text-ink inline-flex items-center gap-1.5 mb-3 transition"
         >
           <FiArrowLeft />
           <span>Back to All Orders</span>
         </Link>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <h1 className="text-2xl font-black text-zinc-950 tracking-tight">
+            <h1 className="text-2xl font-black text-ink tracking-tight">
               Order #{orderState.id}
             </h1>
-            <p className="text-xs text-zinc-400 font-medium mt-0.5">
+            <p className="text-xs text-ink-muted font-medium mt-0.5">
               Placed {moment(orderState.createDate).format("MMMM Do YYYY, h:mm a")} ({moment(orderState.createDate).fromNow()})
             </p>
           </div>
-          <div className="text-xl sm:text-2xl font-black text-zinc-950 font-sans">
+          <div className="text-xl sm:text-2xl font-black text-ink font-sans">
             {displayAmount}
           </div>
         </div>
       </div>
 
       {/* M-Pesa & Payment Status Banner */}
-      <div className="bg-white rounded-2xl border border-zinc-200/80 p-5 shadow-xs mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="bg-white rounded-2xl border border-surface-line p-5 shadow-xs mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
           <div
             className={`w-11 h-11 rounded-xl flex items-center justify-center text-lg ${
               orderState.status === "complete"
-                ? "bg-emerald-100 text-emerald-800"
+                ? "bg-brand-100 text-brand"
                 : orderState.status === "failed"
                 ? "bg-rose-100 text-rose-800"
                 : "bg-amber-100 text-amber-800"
@@ -108,13 +108,13 @@ const OrderDetails: React.FC<OrderDetailsProps> = ({ order }) => {
 
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold text-zinc-900 uppercase tracking-wide">
+              <span className="text-xs font-bold text-ink uppercase tracking-wide">
                 Payment Status:
               </span>
               <span
                 className={`text-xs font-bold px-2 py-0.5 rounded ${
                   orderState.status === "complete"
-                    ? "bg-emerald-100 text-emerald-800"
+                    ? "bg-brand-100 text-brand"
                     : orderState.status === "failed"
                     ? "bg-rose-100 text-rose-800"
                     : "bg-amber-100 text-amber-800"
@@ -129,11 +129,11 @@ const OrderDetails: React.FC<OrderDetailsProps> = ({ order }) => {
             </div>
 
             {orderState.mpesaReceipt ? (
-              <p className="text-xs text-emerald-700 font-mono mt-0.5">
+              <p className="text-xs text-brand font-mono mt-0.5">
                 M-Pesa Receipt Code: <strong>{orderState.mpesaReceipt}</strong>
               </p>
             ) : orderState.status === "pending" ? (
-              <p className="text-xs text-zinc-500 mt-0.5">
+              <p className="text-xs text-ink-muted mt-0.5">
                 An STK push was sent to {orderState.phoneNumber || "your phone"}.
               </p>
             ) : null}
@@ -145,7 +145,7 @@ const OrderDetails: React.FC<OrderDetailsProps> = ({ order }) => {
           <button
             onClick={handleRetryMpesa}
             disabled={retrying}
-            className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition flex items-center gap-2 shadow-xs shrink-0 cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-brand hover:bg-brand-600 text-white text-xs font-bold transition flex items-center gap-2 shadow-xs shrink-0 cursor-pointer"
           >
             <FiSmartphone />
             <span>{retrying ? "Sending..." : "Retry M-Pesa Payment"}</span>
@@ -154,73 +154,73 @@ const OrderDetails: React.FC<OrderDetailsProps> = ({ order }) => {
       </div>
 
       {/* Delivery Tracking Bar */}
-      <div className="bg-white rounded-2xl border border-zinc-200/80 p-5 shadow-xs mb-8">
-        <h3 className="text-xs font-bold text-zinc-500 uppercase tracking-wider mb-4">
+      <div className="bg-white rounded-2xl border border-surface-line p-5 shadow-xs mb-8">
+        <h3 className="text-xs font-bold text-ink-muted uppercase tracking-wider mb-4">
           Delivery Progress
         </h3>
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-sm font-bold">
+            <div className="w-8 h-8 rounded-full bg-brand-100 text-brand flex items-center justify-center text-sm font-bold">
               ✓
             </div>
             <div>
-              <p className="text-xs font-bold text-zinc-900">Order Placed</p>
-              <p className="text-[10px] text-zinc-400">Received by store</p>
+              <p className="text-xs font-bold text-ink">Order Placed</p>
+              <p className="text-[10px] text-ink-muted">Received by store</p>
             </div>
           </div>
 
-          <div className="h-0.5 flex-1 bg-zinc-200 mx-3"></div>
+          <div className="h-0.5 flex-1 bg-surface-line mx-3"></div>
 
           <div className="flex items-center gap-2">
             <div
               className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold ${
                 orderState.deliveryStatus === "dispatched" || orderState.deliveryStatus === "delivered"
-                  ? "bg-emerald-100 text-emerald-800"
-                  : "bg-zinc-100 text-zinc-400"
+                  ? "bg-brand-100 text-brand"
+                  : "bg-surface-field text-ink-muted"
               }`}
             >
               <MdDeliveryDining />
             </div>
             <div>
-              <p className="text-xs font-bold text-zinc-900">Dispatched</p>
-              <p className="text-[10px] text-zinc-400">On the way</p>
+              <p className="text-xs font-bold text-ink">Dispatched</p>
+              <p className="text-[10px] text-ink-muted">On the way</p>
             </div>
           </div>
 
-          <div className="h-0.5 flex-1 bg-zinc-200 mx-3"></div>
+          <div className="h-0.5 flex-1 bg-surface-line mx-3"></div>
 
           <div className="flex items-center gap-2">
             <div
               className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold ${
                 orderState.deliveryStatus === "delivered"
-                  ? "bg-emerald-100 text-emerald-800"
-                  : "bg-zinc-100 text-zinc-400"
+                  ? "bg-brand-100 text-brand"
+                  : "bg-surface-field text-ink-muted"
               }`}
             >
               ✓
             </div>
             <div>
-              <p className="text-xs font-bold text-zinc-900">Delivered</p>
-              <p className="text-[10px] text-zinc-400">Completed</p>
+              <p className="text-xs font-bold text-ink">Delivered</p>
+              <p className="text-[10px] text-ink-muted">Completed</p>
             </div>
           </div>
         </div>
       </div>
 
       {/* Ordered Products Table */}
-      <div className="bg-white rounded-2xl border border-zinc-200/80 p-6 shadow-xs">
-        <h3 className="text-xs font-bold text-zinc-500 uppercase tracking-wider mb-4 pb-2 border-b border-zinc-100">
+      <div className="bg-white rounded-2xl border border-surface-line p-6 shadow-xs">
+        <h3 className="text-xs font-bold text-ink-muted uppercase tracking-wider mb-4 pb-2 border-b border-surface-line">
           Items in this Order
         </h3>
 
-        <div className="grid grid-cols-5 text-[11px] font-bold uppercase tracking-wider text-zinc-400 pb-2 border-b border-zinc-100">
+        <div className="grid grid-cols-5 text-[11px] font-bold uppercase tracking-wider text-ink-muted pb-2 border-b border-surface-line">
           <div className="col-span-2">Product</div>
           <div className="text-center">Price</div>
           <div className="text-center">Quantity</div>
           <div className="text-right">Total</div>
         </div>
 
-        <div className="divide-y divide-zinc-100">
+        <div className="divide-y divide-surface-line">
           {orderState.products &&
             orderState.products.map((item: any) => {
               return <OrderItem key={item.id} item={item} />;

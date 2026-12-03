@@ -2,17 +2,9 @@ import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/actions/getCurrentUser";
 import prisma from "@/libs/prismadb";
 import { initiateKopoKopoStkPush } from "@/libs/kopokopo";
+import { priceCart, CartPricingError } from "@/libs/priceCart";
+import { formatKenyanPhone } from "@/libs/phone";
 
-/**
- * Format Kenya phone numbers to standard E.164: +2547XXXXXXXX or +2541XXXXXXXX
- */
-function formatKenyanPhone(phone: string): string {
-  let cleaned = phone.replace(/[\s\-\(\)]/g, "");
-  if (cleaned.startsWith("+254")) return cleaned;
-  if (cleaned.startsWith("254")) return `+${cleaned}`;
-  if (cleaned.startsWith("0")) return `+254${cleaned.slice(1)}`;
-  return `+254${cleaned}`;
-}
 
 export async function POST(request: Request) {
   try {
@@ -42,10 +34,19 @@ export async function POST(request: Request) {
       );
     }
 
-    // Calculate total amount in KES
-    const totalAmount = items.reduce((acc: number, item: any) => {
-      return acc + (item.price || 0) * (item.quantity || 1);
-    }, 0);
+    // Price the cart on the server (current regular / discount / flash price).
+    let pricedItems: any[];
+    let totalAmount: number;
+    try {
+      const priced = await priceCart(items);
+      pricedItems = priced.items;
+      totalAmount = priced.total;
+    } catch (err) {
+      if (err instanceof CartPricingError) {
+        return NextResponse.json({ error: err.message }, { status: 400 });
+      }
+      throw err;
+    }
 
     if (totalAmount <= 0) {
       return NextResponse.json({ error: "Invalid order amount." }, { status: 400 });
@@ -74,7 +75,7 @@ export async function POST(request: Request) {
         deliveryStatus: "pending",
         paymentMethod: "kopokopo_stk",
         phoneNumber: formattedPhone,
-        products: items,
+        products: pricedItems,
         address: address || null,
       },
     });
@@ -96,7 +97,7 @@ export async function POST(request: Request) {
       callbackUrl,
       metadata: {
         orderId: newOrder.id,
-        app: "TechHub Kenya",
+        app: "Brooklyn Hub Kenya",
         isGuest: !currentUser,
       },
     });
@@ -114,6 +115,7 @@ export async function POST(request: Request) {
     return NextResponse.json({
       success: true,
       orderId: newOrder.id,
+      amount: totalAmount,
       requestId: stkResponse.requestId,
       message:
         "M-Pesa STK prompt sent to your phone. Please enter your M-Pesa PIN to complete payment.",

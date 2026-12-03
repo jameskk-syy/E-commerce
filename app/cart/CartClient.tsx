@@ -1,119 +1,118 @@
 "use client";
 
-import { useCart } from "@/hooks/useCart";
 import React from "react";
 import Link from "next/link";
-import { FiArrowLeft, FiShoppingBag, FiTrash2, FiSmartphone } from "react-icons/fi";
-import ItemContent from "./ItemContent";
+import { FiArrowLeft, FiArrowRight, FiShoppingBag } from "react-icons/fi";
+import { useCart } from "@/hooks/useCart";
 import { formatPrice } from "@/utils/formatPrice";
 import { SafeUser } from "@/types";
-import { useRouter } from "next/navigation";
+import ItemContent from "./ItemContent";
+import CheckoutSteps from "../components/CheckoutSteps";
 
 interface CartClientProps {
   currentUser: SafeUser | null;
 }
 
-const CartClient: React.FC<CartClientProps> = ({ currentUser }) => {
-  const router = useRouter();
-  const { cartProducts, handleClearCart, cartTotalAmount } = useCart();
+const CartClient: React.FC<CartClientProps> = () => {
+  const { cartProducts, handleClearCart, cartTotalAmount, cartTotalQty } = useCart();
 
   if (!cartProducts || cartProducts.length === 0) {
     return (
       <div className="py-20 flex flex-col items-center justify-center text-center">
-        <div className="w-16 h-16 rounded-full bg-zinc-100 flex items-center justify-center text-zinc-400 text-2xl mb-4">
-          <FiShoppingBag />
+        <div className="w-16 h-16 rounded-full bg-surface-field flex items-center justify-center text-ink-muted text-2xl mb-4">
+          <FiShoppingBag aria-hidden="true" />
         </div>
-        <h2 className="text-xl font-bold text-zinc-900 mb-2">Your Shopping Cart is Empty</h2>
-        <p className="text-sm text-zinc-500 max-w-sm mb-6">
-          Looks like you haven&apos;t added any items to your bag yet. Explore our latest electronics and tech essentials.
+        <h1 className="text-xl font-bold text-ink mb-2">Your cart is empty</h1>
+        <p className="text-sm text-ink-soft max-w-sm mb-6">
+          Browse today&apos;s flash sales and top deals to get started.
         </p>
-        <Link
-          href="/"
-          className="px-6 py-3 rounded-xl bg-zinc-950 text-white text-xs font-semibold hover:bg-zinc-800 transition shadow-sm inline-flex items-center gap-2"
-        >
-          <FiArrowLeft />
-          <span>Start Shopping</span>
-        </Link>
+        <div className="flex flex-wrap justify-center gap-2">
+          <Link href="/flash-sales" className="h-11 px-5 rounded-xl bg-brand text-white text-sm font-bold flex items-center">
+            See flash sales
+          </Link>
+          <Link href="/" className="h-11 px-5 rounded-xl border border-surface-border text-sm font-bold flex items-center gap-2">
+            <FiArrowLeft aria-hidden="true" /> Continue shopping
+          </Link>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="max-w-4xl mx-auto py-8">
-      {/* Title */}
-      <div className="flex items-center justify-between pb-6 border-b border-zinc-200/80 mb-6">
-        <div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-zinc-950">
-            Shopping Cart
-          </h1>
-          <p className="text-xs text-zinc-500 font-medium mt-0.5">
-            Review your selected devices before proceeding to M-Pesa or Card checkout.
-          </p>
-        </div>
-        <button
-          onClick={handleClearCart}
-          className="text-xs font-semibold text-rose-600 hover:text-rose-700 flex items-center gap-1.5 transition"
-        >
-          <FiTrash2 className="text-xs" />
-          <span>Clear Cart</span>
-        </button>
+    <div className="max-w-6xl mx-auto py-3 lg:py-6 pb-24 lg:pb-6">
+      <div className="flex justify-center sm:justify-end mb-3 lg:mb-4">
+        <CheckoutSteps current={1} />
       </div>
 
-      {/* Cart Items Table Header */}
-      <div className="hidden sm:grid grid-cols-5 text-[11px] font-bold uppercase tracking-wider text-zinc-400 pb-3 border-b border-zinc-100">
-        <div className="col-span-2">Product</div>
-        <div className="text-center">Price</div>
-        <div className="text-center">Quantity</div>
-        <div className="text-right">Total</div>
-      </div>
-
-      {/* Items List */}
-      <div className="divide-y divide-zinc-100">
-        {cartProducts.map((product) => (
-          <ItemContent key={product.id} item={product} />
-        ))}
-      </div>
-
-      {/* Cart Summary Card */}
-      <div className="mt-8 pt-6 border-t border-zinc-200/80 flex flex-col sm:flex-row justify-between gap-8 items-start">
-        <Link
-          href="/"
-          className="text-xs font-semibold text-zinc-600 hover:text-zinc-950 flex items-center gap-2 transition"
-        >
-          <FiArrowLeft />
-          <span>Continue Shopping</span>
+      <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3 lg:mb-4">
+        <h1 className="text-lg lg:text-2xl font-extrabold tracking-tight text-ink">
+          Your cart <span className="text-sm lg:text-lg font-semibold text-ink-muted">({cartTotalQty} items)</span>
+        </h1>
+        <Link href="/" className="hidden sm:flex text-sm font-semibold text-brand hover:text-brand-900 items-center gap-1.5 min-h-[44px]">
+          <FiArrowLeft aria-hidden="true" /> Continue shopping
         </Link>
+      </div>
 
-        <div className="w-full sm:w-80 bg-zinc-50 rounded-2xl p-6 border border-zinc-200/80 flex flex-col gap-4">
-          <h3 className="font-bold text-sm text-zinc-900 pb-2 border-b border-zinc-200/60">
-            Order Summary
-          </h3>
-
-          <div className="flex justify-between text-xs text-zinc-600">
-            <span>Subtotal</span>
-            <span className="font-semibold text-zinc-900">{formatPrice(cartTotalAmount)}</span>
+      <div className="flex flex-col lg:flex-row lg:items-start gap-3 lg:gap-5">
+        <section aria-label="Cart items" className="flex-1 min-w-0 bg-white rounded-xl lg:rounded-2xl border border-surface-line overflow-hidden">
+          <div className="divide-y divide-surface-line">
+            {cartProducts.map((product) => (
+              <ItemContent key={product.id} item={product} />
+            ))}
           </div>
-
-          <div className="flex justify-between text-xs text-zinc-500">
-            <span>Delivery in Kenya</span>
-            <span className="text-emerald-600 font-medium">Calculated at checkout</span>
+          <div className="flex justify-end px-2 py-1 border-t border-surface-line">
+            <button
+              type="button"
+              onClick={handleClearCart}
+              className="min-h-[44px] px-3 text-sm font-semibold text-sale hover:text-rose-800"
+            >
+              Clear cart
+            </button>
           </div>
+        </section>
 
-          <div className="pt-3 border-t border-zinc-200 flex justify-between items-baseline">
-            <span className="text-sm font-bold text-zinc-900">Total Payable</span>
-            <span className="text-lg font-black text-zinc-950">
-              {formatPrice(cartTotalAmount)}
-            </span>
+        {/* Summary: beside the items on desktop, below them on phones */}
+        <aside aria-label="Order summary" className="flex w-full lg:w-[360px] shrink-0 lg:sticky lg:top-24 bg-white rounded-xl lg:rounded-2xl border border-surface-line p-4 lg:p-5 flex-col gap-2.5 lg:gap-3">
+          <h2 className="text-base lg:text-lg font-extrabold">Order summary</h2>
+          <div className="flex justify-between text-sm">
+            <span className="text-ink-soft">Subtotal ({cartTotalQty} items)</span>
+            <span className="font-semibold">{formatPrice(cartTotalAmount)}</span>
           </div>
-
-          <button
-            onClick={() => router.push("/checkout")}
-            className="w-full py-3.5 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-white text-xs font-bold transition shadow-sm flex items-center justify-center gap-2 cursor-pointer"
+          <div className="flex justify-between text-sm">
+            <span className="text-ink-soft">Delivery</span>
+            <span className="text-ink-soft">At checkout</span>
+          </div>
+          <div className="h-px bg-surface-line" />
+          <div className="flex justify-between items-baseline">
+            <span className="font-bold">Total</span>
+            <span className="text-xl lg:text-2xl font-extrabold">{formatPrice(cartTotalAmount)}</span>
+          </div>
+          <Link
+            href="/checkout"
+            className="hidden lg:flex h-12 rounded-xl bg-brand hover:bg-brand-800 text-white font-bold items-center justify-center gap-2"
           >
-            <FiSmartphone className="text-sm text-emerald-400" />
-            <span>Proceed to Checkout</span>
-          </button>
+            Checkout <FiArrowRight aria-hidden="true" />
+          </Link>
+          <p className="flex items-center justify-center gap-2 text-xs text-ink-soft">
+            <span className="px-2 py-0.5 rounded-md bg-brand-50 text-brand-800 font-bold">M-Pesa</span>
+            <span className="px-2 py-0.5 rounded-md bg-sky-50 text-sky-900 font-bold">Card</span>
+            accepted
+          </p>
+        </aside>
+      </div>
+
+      {/* Phone: total + checkout pinned to the bottom */}
+      <div className="lg:hidden fixed inset-x-0 bottom-0 z-30 bg-white border-t border-surface-line px-4 pt-2.5 pb-[max(10px,env(safe-area-inset-bottom))] flex items-center gap-3 shadow-[0_-4px_16px_rgba(20,32,28,0.06)]">
+        <div className="flex flex-col">
+          <span className="text-[11px] text-ink-soft">Total · {cartTotalQty} items</span>
+          <span className="text-base font-extrabold">{formatPrice(cartTotalAmount)}</span>
         </div>
+        <Link
+          href="/checkout"
+          className="flex-1 h-11 rounded-xl bg-brand text-white text-sm font-bold flex items-center justify-center gap-2"
+        >
+          Checkout <FiArrowRight aria-hidden="true" />
+        </Link>
       </div>
     </div>
   );

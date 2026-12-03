@@ -7,7 +7,7 @@ import CategoryInput from "@/app/components/inputs/CategoryInput";
 import CustomCheckBox from "@/app/components/inputs/CustomCheckBox";
 import Input from "@/app/components/inputs/Input";
 import TextArea from "@/app/components/inputs/TextArea";
-import { Categories } from "@/utils/Categories";
+import { categoryIcon } from "@/utils/categoryIcon";
 import { colors } from "@/utils/Colors";
 import { useCallback, useEffect, useState } from "react";
 import { FieldValues, SubmitHandler, useForm } from "react-hook-form";
@@ -146,6 +146,17 @@ const AddProductForm = () => {
 
   const category = watch("category");
 
+  // Categories come from the database (Admin › Categories).
+  const [categoryNames, setCategoryNames] = useState<string[]>([]);
+  useEffect(() => {
+    axios
+      .get("/api/category?all=true")
+      .then((res) =>
+        setCategoryNames(Array.isArray(res.data) ? res.data.map((c: any) => c.name) : [])
+      )
+      .catch(() => toast.error("Could not load categories"));
+  }, []);
+
   const addImageToState = useCallback((value: ImageType) => {
     setImages((prev) => {
       if (!prev) return [value];
@@ -163,10 +174,10 @@ const AddProductForm = () => {
   }, []);
 
   return (
-    <div className="max-w-2xl mx-auto bg-white p-6 sm:p-8 rounded-3xl border border-zinc-200/80 shadow-xs flex flex-col gap-6">
+    <div className="max-w-2xl mx-auto bg-white p-4 sm:p-8 rounded-2xl sm:rounded-2xl border border-surface-line/80 shadow-xs flex flex-col gap-4 sm:gap-6">
       <div>
         <Heading title="Add a New Product" />
-        <p className="text-xs text-zinc-500 mt-1">
+        <p className="text-xs text-ink-muted mt-1">
           Add new electronic products with Base64 images, dynamic categories, and inventory stock tracking.
         </p>
       </div>
@@ -183,7 +194,7 @@ const AddProductForm = () => {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <Input
           id="price"
-          label="Price in KSh (e.g. 15000)"
+          label="Price in KES (e.g. 15000)"
           type="number"
           disabled={loading}
           register={register}
@@ -227,37 +238,44 @@ const AddProductForm = () => {
 
       {/* Select Category */}
       <div className="w-full">
-        <label className="text-xs font-bold uppercase tracking-wider text-zinc-400 block mb-2.5">
+        <label className="text-xs font-bold uppercase tracking-wider text-ink-muted block mb-2.5">
           Select Category
         </label>
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-          {Categories.map((item) => {
-            if (item.label === "All") return null;
-            return (
+        {categoryNames.length === 0 ? (
+          <p className="text-sm text-ink-muted">
+            No categories yet. Add them in{" "}
+            <a href="/admin/manage-categories" className="font-bold text-ink underline">
+              Admin › Categories
+            </a>
+            .
+          </p>
+        ) : (
+          <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
+            {categoryNames.map((name) => (
               <CategoryInput
-                key={item.label}
+                key={name}
                 onClick={(cat) => setCustomValue("category", cat)}
-                selected={category === item.label}
-                label={item.label}
-                icon={item.icon}
+                selected={category === name}
+                label={name}
+                icon={categoryIcon(name)}
               />
-            );
-          })}
-        </div>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Select Colors & Base64 Images */}
-      <div className="w-full flex flex-col gap-3 pt-4 border-t border-zinc-100">
+      <div className="w-full flex flex-col gap-3 pt-4 border-t border-surface-field">
         <div>
-          <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+          <h4 className="text-xs font-bold uppercase tracking-wider text-ink-muted">
             Color Variants & Base64 Images
           </h4>
-          <p className="text-xs text-zinc-500 mt-0.5">
+          <p className="text-xs text-ink-muted mt-0.5">
             Select one or more colors and upload image files. They will be encoded into Base64 format automatically.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-2 sm:gap-3">
           {colors.map((item, index) => (
             <SelectColors
               key={index}
@@ -271,7 +289,7 @@ const AddProductForm = () => {
       </div>
 
       <Button
-        label={loading ? "Saving Product..." : "Create Product (KSh)"}
+        label={loading ? "Saving Product..." : "Create Product (KES)"}
         disabled={loading}
         onClick={handleSubmit(onSubmit)}
       />

@@ -16,18 +16,17 @@ const CategoryInput: React.FC<CategoryInputProps> = ({
   onClick,
 }) => {
   return (
-    <div
+    <button
+      type="button"
       onClick={() => onClick(label)}
-      className={`
-      rounded-xl border-2  m-1
-      p-4 flex flex-col items-center gap-3 hover:border-slate-500 transition cursor-pointer ${
-        selected ? "border-slate-500" : "border-slate-200"
-      } 
-    `}
+      aria-pressed={!!selected}
+      className={`w-full rounded-xl border-2 p-2 sm:p-4 flex flex-col items-center gap-1 sm:gap-3 text-center hover:border-ink-muted transition cursor-pointer ${
+        selected ? "border-brand bg-brand-50 text-brand-800" : "border-surface-line text-ink"
+      }`}
     >
-      <Icon size={30} />
-      <div className="font-medium">{label}</div>
-    </div>
+      <Icon className="text-xl sm:text-[30px]" aria-hidden="true" />
+      <span className="text-[11px] sm:text-sm font-semibold leading-tight">{label}</span>
+    </button>
   );
 };
 

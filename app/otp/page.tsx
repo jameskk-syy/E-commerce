@@ -3,7 +3,7 @@ import OtpForm from "./OtpForm";
 import LoginCarousel from "../login/LoginCarousel";
 
 export const metadata = {
-  title: "Verify Code | TechHub",
+  title: "Verify Code | Brooklyn Hub",
   description: "Enter your verification code to complete sign-in or payment confirmation.",
 };
 

@@ -13,6 +13,8 @@ import {
   MdLogout,
   MdClose,
   MdShield,
+  MdBolt,
+  MdAddBox,
 } from "react-icons/md";
 import { signOut } from "next-auth/react";
 import { SafeUser } from "@/types";
@@ -43,9 +45,19 @@ const navSections = [
         href: "/admin/manage-products",
       },
       {
+        label: "Add Product",
+        icon: MdAddBox,
+        href: "/admin/manage-products?add=1",
+      },
+      {
         label: "Categories",
         icon: MdCategory,
         href: "/admin/manage-categories",
+      },
+      {
+        label: "Flash Sales & Deals",
+        icon: MdBolt,
+        href: "/admin/flash-sales",
       },
     ],
   },
@@ -79,22 +91,21 @@ const AdminSidebar: React.FC<AdminSidebarProps> = ({
   const pathname = usePathname();
 
   const sidebarContent = (
-    <aside className="w-64 h-full bg-zinc-950 text-zinc-300 flex flex-col justify-between border-r border-zinc-800 select-none">
+    <aside className="w-64 h-full bg-ink text-ink-mist flex flex-col justify-between border-r border-ink-line select-none">
       {/* Top Brand Section */}
       <div>
-        <div className="p-5 flex items-center justify-between border-b border-zinc-800/80">
+        <div className="p-5 flex items-center justify-between border-b border-ink-line/80">
           <Link href="/admin" className="flex items-center gap-2.5 group">
-            <div className="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-sm tracking-tighter group-hover:bg-indigo-500 transition">
-              TH
+            <div className="w-8 h-8 rounded-[9px] bg-brand flex items-center justify-center group-hover:bg-brand-600 transition">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M4 7h16M12 7v13M7 4h10" />
+              </svg>
             </div>
             <div>
-              <div className="font-extrabold text-sm tracking-tight text-white flex items-center gap-1.5">
-                <span>techhub</span>
-                <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-indigo-500/20 text-indigo-400 border border-indigo-500/30">
-                  PRO
-                </span>
+              <div className="font-extrabold text-[17px] tracking-tight text-white leading-tight">
+                Brooklyn<span className="text-flash"> Hub</span>
               </div>
-              <span className="text-[10px] text-zinc-500 font-medium">Admin Console</span>
+              <span className="text-[10px] text-ink-mist font-medium">Admin console</span>
             </div>
           </Link>
 
@@ -102,7 +113,7 @@ const AdminSidebar: React.FC<AdminSidebarProps> = ({
           {onCloseMobile && (
             <button
               onClick={onCloseMobile}
-              className="lg:hidden p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition"
+              className="lg:hidden p-1.5 rounded-lg text-ink-mist hover:text-white hover:bg-white/10 transition"
               aria-label="Close Sidebar"
             >
               <MdClose className="text-lg" />
@@ -111,19 +122,19 @@ const AdminSidebar: React.FC<AdminSidebarProps> = ({
         </div>
 
         {/* Live System Indicator */}
-        <div className="px-5 py-2.5 bg-zinc-900/50 border-b border-zinc-800/50 flex items-center justify-between text-[11px]">
-          <span className="flex items-center gap-1.5 text-zinc-400">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <div className="px-5 py-2.5 bg-white/5 border-b border-ink-line/50 flex items-center justify-between text-[11px]">
+          <span className="flex items-center gap-1.5 text-ink-mist">
+            <span className="w-2 h-2 rounded-full bg-brand-600 animate-pulse"></span>
             System Online
           </span>
-          <span className="text-zinc-500 font-mono text-[10px]">MariaDB &bull; K2</span>
+          <span className="text-ink-mist/70 font-mono text-[10px]">MariaDB &bull; K2</span>
         </div>
 
         {/* Navigation Groups */}
         <div className="p-3.5 flex flex-col gap-5 overflow-y-auto max-h-[calc(100vh-220px)]">
           {navSections.map((section) => (
             <div key={section.title}>
-              <div className="px-3 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+              <div className="px-3 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-ink-mist/70">
                 {section.title}
               </div>
               <div className="flex flex-col gap-1">
@@ -143,14 +154,14 @@ const AdminSidebar: React.FC<AdminSidebarProps> = ({
                         flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold transition-all
                         ${
                           isActive
-                            ? "bg-indigo-600 text-white shadow-sm shadow-indigo-600/30 font-bold"
-                            : "text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900"
+                            ? "bg-brand text-white shadow-sm shadow-black/20 font-bold"
+                            : "text-ink-mist hover:text-white hover:bg-white/10"
                         }
                       `}
                     >
                       <Icon
                         className={`text-base ${
-                          isActive ? "text-white" : "text-zinc-400"
+                          isActive ? "text-white" : "text-ink-mist"
                         }`}
                       />
                       <span>{item.label}</span>
@@ -163,35 +174,35 @@ const AdminSidebar: React.FC<AdminSidebarProps> = ({
 
           {/* Quick link to Storefront */}
           <div>
-            <div className="px-3 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+            <div className="px-3 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-ink-mist/70">
               Navigation
             </div>
             <Link
               href="/"
-              className="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-zinc-400 hover:text-white hover:bg-zinc-900 transition"
+              className="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-ink-mist hover:text-white hover:bg-white/10 transition"
             >
               <div className="flex items-center gap-3">
-                <MdStorefront className="text-base text-zinc-400" />
+                <MdStorefront className="text-base text-ink-mist" />
                 <span>Visit Storefront</span>
               </div>
-              <span className="text-[10px] text-zinc-500">&rarr;</span>
+              <span className="text-[10px] text-ink-mist/70">&rarr;</span>
             </Link>
           </div>
         </div>
       </div>
 
       {/* Admin User Profile & Logout Footer */}
-      <div className="p-3.5 border-t border-zinc-800/80 bg-zinc-900/40">
-        <div className="flex items-center justify-between p-2 rounded-xl bg-zinc-900 border border-zinc-800">
+      <div className="p-3.5 border-t border-ink-line/80 bg-white/5">
+        <div className="flex items-center justify-between p-2 rounded-xl bg-white/5 border border-ink-line">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-lg bg-indigo-600/30 border border-indigo-500/40 text-indigo-300 flex items-center justify-center font-bold text-xs shrink-0">
+            <div className="w-8 h-8 rounded-lg bg-brand/30 border border-brand-600/50 text-white flex items-center justify-center font-bold text-xs shrink-0">
               {currentUser?.name ? currentUser.name.slice(0, 2).toUpperCase() : "AD"}
             </div>
             <div className="min-w-0">
               <span className="block text-xs font-bold text-white truncate">
                 {currentUser?.name || "Administrator"}
               </span>
-              <span className="text-[10px] text-zinc-400 truncate block">
+              <span className="text-[10px] text-ink-mist truncate block">
                 {currentUser?.email || "kirugjames@gmail.com"}
               </span>
             </div>
@@ -200,7 +211,7 @@ const AdminSidebar: React.FC<AdminSidebarProps> = ({
           <button
             onClick={() => signOut({ callbackUrl: "/login" })}
             title="Sign out of admin"
-            className="p-1.5 rounded-lg text-zinc-400 hover:text-rose-400 hover:bg-zinc-800 transition"
+            className="p-1.5 rounded-lg text-ink-mist hover:text-flash hover:bg-white/10 transition"
           >
             <MdLogout className="text-base" />
           </button>
@@ -220,7 +231,7 @@ const AdminSidebar: React.FC<AdminSidebarProps> = ({
       {mobileOpen && (
         <div className="lg:hidden fixed inset-0 z-50 flex">
           <div
-            className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity"
+            className="fixed inset-0 bg-ink/60 backdrop-blur-xs transition-opacity"
             onClick={onCloseMobile}
           />
           <div className="relative z-50 h-full animate-in slide-in-from-left duration-200">

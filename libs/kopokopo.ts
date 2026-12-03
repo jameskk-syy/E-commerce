@@ -30,7 +30,7 @@ export async function getKopoKopoToken(): Promise<string> {
     grant_type: "client_credentials",
   });
 
-  const response = await fetch(`${BASE_URL}/oauth/v4/token`, {
+  const response = await fetch(`${BASE_URL}/oauth/token`, {
     method: "POST",
     headers: {
       "Content-Type": "application/x-www-form-urlencoded",
@@ -83,19 +83,23 @@ export async function initiateKopoKopoStkPush(params: StkPushParams) {
   const payload = {
     payment_channel: "M-PESA STK Push",
     till_number: tillNumber,
-    first_name: params.firstName || "Customer",
-    last_name: params.lastName || "User",
-    phone_number: params.phoneNumber || params.phone || "",
+    subscriber: {
+      first_name: params.firstName || "Customer",
+      last_name: params.lastName || "User",
+      phone_number: params.phoneNumber || params.phone || "",
+      email: params.email || undefined,
+    },
     amount: {
       currency: params.currency || "KES",
-      value: params.amount.toFixed(2),
+      value: params.amount,
     },
-    email: params.email || undefined,
-    callback_url: params.callbackUrl,
     metadata: params.metadata || {},
+    _links: {
+      callback_url: params.callbackUrl,
+    },
   };
 
-  const response = await fetch(`${BASE_URL}/api/v4/incoming_payments`, {
+  const response = await fetch(`${BASE_URL}/api/v1/incoming_payments`, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${token}`,
@@ -138,6 +142,16 @@ export async function initiateKopoKopoStkPush(params: StkPushParams) {
 }
 
 /**
+ * Key used to sign webhooks: KOPOKOPO_API_KEY, unless KOPOKOPO_WEBHOOK_SECRET
+ * is explicitly set to a real (non-placeholder) value.
+ */
+export function getKopoKopoWebhookKey(): string | undefined {
+  const override = process.env.KOPOKOPO_WEBHOOK_SECRET;
+  if (override && !override.startsWith("your_")) return override;
+  return process.env.KOPOKOPO_API_KEY || undefined;
+}
+
+/**
  * Validates the HMAC-SHA256 signature in Kopo Kopo webhook requests.
  */
 export function verifyKopoKopoSignature(
@@ -146,9 +160,11 @@ export function verifyKopoKopoSignature(
 ): boolean {
   if (!signature) return false;
 
-  const secret = process.env.KOPOKOPO_WEBHOOK_SECRET;
+  // Kopo Kopo signs callbacks (X-KopoKopo-Signature) with HMAC-SHA256 of the
+  // raw body using the account's API key.
+  const secret = getKopoKopoWebhookKey();
   if (!secret) {
-    console.warn("KOPOKOPO_WEBHOOK_SECRET is not set; skipping signature verification");
+    console.warn("KOPOKOPO_API_KEY is not set; cannot verify webhook signature");
     return false;
   }
 

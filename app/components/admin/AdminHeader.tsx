@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   MdMenu,
-  MdAdd,
   MdStorefront,
   MdNotificationsNone,
 } from "react-icons/md";
@@ -33,53 +32,44 @@ export default function AdminHeader({
   };
 
   return (
-    <header className="sticky top-0 z-20 w-full h-16 bg-white/90 backdrop-blur-md border-b border-zinc-200/80 px-4 sm:px-8 flex items-center justify-between">
+    <header className="sticky top-0 z-20 w-full h-14 sm:h-16 bg-white/90 backdrop-blur-md border-b border-surface-line/80 px-3 sm:px-8 flex items-center justify-between gap-2">
       {/* Left: Mobile Toggle & Breadcrumbs */}
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2 sm:gap-3 min-w-0">
         <button
           onClick={onOpenMobile}
-          className="lg:hidden p-2 rounded-xl border border-zinc-200 text-zinc-700 hover:bg-zinc-100 transition"
+          className="lg:hidden p-2 rounded-xl border border-surface-line text-ink-soft hover:bg-surface-field transition"
           aria-label="Open Admin Menu"
         >
           <MdMenu className="text-xl" />
         </button>
 
-        <div className="flex items-center gap-2 text-xs">
+        <div className="flex items-center gap-2 text-xs min-w-0">
           <Link
             href="/admin"
-            className="font-bold text-zinc-400 hover:text-zinc-700 transition hidden sm:inline"
+            className="font-bold text-ink-muted hover:text-ink-soft transition hidden sm:inline"
           >
             Admin
           </Link>
-          <span className="text-zinc-300 hidden sm:inline">/</span>
-          <span className="font-extrabold text-zinc-950 text-sm sm:text-base tracking-tight">
+          <span className="text-surface-strong hidden sm:inline">/</span>
+          <span className="font-extrabold text-ink text-sm sm:text-base tracking-tight truncate">
             {getPageTitle()}
           </span>
         </div>
       </div>
 
       {/* Right: Quick Actions */}
-      <div className="flex items-center gap-2.5 sm:gap-4">
+      <div className="flex items-center gap-2 sm:gap-4 shrink-0">
         {/* View Storefront Pill */}
         <Link
           href="/"
-          className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-zinc-200 hover:border-zinc-400 text-zinc-700 text-xs font-bold transition shadow-2xs"
+          className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-surface-line hover:border-ink-muted text-ink-soft text-xs font-bold transition shadow-2xs"
         >
-          <MdStorefront className="text-sm text-zinc-500" />
+          <MdStorefront className="text-sm text-ink-muted" />
           <span>Live Store</span>
         </Link>
 
-        {/* Quick Add Product Button */}
-        <Link
-          href="/admin/add-product"
-          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-white text-xs font-bold transition shadow-2xs"
-        >
-          <MdAdd className="text-sm" />
-          <span>Add Product</span>
-        </Link>
-
         {/* User Avatar */}
-        <div className="w-8 h-8 rounded-full bg-zinc-100 border border-zinc-300 text-zinc-800 flex items-center justify-center font-bold text-xs select-none">
+        <div className="w-8 h-8 rounded-full bg-surface-field border border-surface-strong text-ink flex items-center justify-center font-bold text-xs select-none">
           {currentUser?.name ? currentUser.name.slice(0, 1).toUpperCase() : "A"}
         </div>
       </div>

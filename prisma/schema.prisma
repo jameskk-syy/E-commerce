@@ -77,6 +77,21 @@ model Product {
   stockQuantity Int      @default(10)
   images        Json
   reviews       Review[]
+
+  // Discount: when set and higher than `price`, `price` is shown as a
+  // discount off this original price (strike-through + "-x%" badge).
+  compareAtPrice Float?
+
+  // Flash sale: while now is between flashSaleStart and flashSaleEnd the
+  // product sells at flashSalePrice. flashSaleStock caps how many units sell
+  // at that price (null = no cap); flashSaleSold counts units sold.
+  flashSalePrice Float?
+  flashSaleStart DateTime?
+  flashSaleEnd   DateTime?
+  flashSaleStock Int?
+  flashSaleSold  Int       @default(0)
+
+  @@index([flashSaleEnd])
 }
 
 model Category {

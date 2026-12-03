@@ -6,12 +6,12 @@ interface SendOtpOptions {
   subject?: string;
 }
 
-export async function sendOtpEmail({ email, code, subject = "Your TechHub Security Code" }: SendOtpOptions): Promise<boolean> {
+export async function sendOtpEmail({ email, code, subject = "Your Brooklyn Hub Security Code" }: SendOtpOptions): Promise<boolean> {
   const host = process.env.SMTP_HOST;
   const port = Number(process.env.SMTP_PORT) || 587;
   const user = process.env.SMTP_USER;
   const pass = process.env.SMTP_PASS;
-  const from = process.env.SMTP_FROM || `"TechHub Security" <${user || "security@techhub.co.ke"}>`;
+  const from = process.env.SMTP_FROM || `"Brooklyn Hub Security" <${user || "security@techhub.co.ke"}>`;
 
   // Visual terminal output for development / testing
   console.log("\n=======================================================");
@@ -66,7 +66,7 @@ export async function sendOtpEmail({ email, code, subject = "Your TechHub Securi
             </div>
             <div class="content">
               <div class="title">Two-Factor Authentication Code</div>
-              <div class="text">Use the single-use 6-digit verification code below to verify your identity and access your TechHub account:</div>
+              <div class="text">Use the single-use 6-digit verification code below to verify your identity and access your Brooklyn Hub account:</div>
               <div class="otp-box">
                 <div class="otp-code">${code}</div>
                 <div class="badge">Expires in 10 minutes</div>
@@ -74,7 +74,7 @@ export async function sendOtpEmail({ email, code, subject = "Your TechHub Securi
               <div class="text" style="font-size: 13px;">If you did not request this verification code, please ignore this email or change your password immediately.</div>
             </div>
             <div class="footer">
-              TechHub Kenya &bull; Secure Authentication Portal<br />
+              Brooklyn Hub Kenya &bull; Secure Authentication Portal<br />
               This is an automated security transmission. Do not reply.
             </div>
           </div>
@@ -86,7 +86,7 @@ export async function sendOtpEmail({ email, code, subject = "Your TechHub Securi
       from,
       to: email,
       subject,
-      text: `Your TechHub single-use verification code is: ${code}. It expires in 10 minutes.`,
+      text: `Your Brooklyn Hub single-use verification code is: ${code}. It expires in 10 minutes.`,
       html: htmlContent,
     });
 

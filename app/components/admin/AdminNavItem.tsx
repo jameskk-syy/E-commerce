@@ -14,10 +14,10 @@ const AdminNavItem: React.FC<AdminNavItemProps> = ({
 }) => {
   return (
     <div
-      className={`flex items-center justify-center text-center gap-1 p-2 border-b-2 hover:text-slate-800 transition cursor-pointer ${
+      className={`flex items-center justify-center text-center gap-1 p-2 border-b-2 hover:text-ink transition cursor-pointer ${
         selected
-          ? "border-b-slate-800 text-slate-800"
-          : "border-transparent text-slate-500"
+          ? "border-b-ink text-ink"
+          : "border-transparent text-ink-muted"
       }`}
     >
       <Icon size={20} />

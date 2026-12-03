@@ -1,4 +1,5 @@
 import prisma from "@/libs/prismadb";
+import { completeOrder } from "@/libs/completeOrder";
 import { buffer } from "micro";
 import { NextApiRequest, NextApiResponse } from "next";
 import Stripe from "stripe";
@@ -41,15 +42,14 @@ export default async function handler(
       const charge: any = event.data.object as Stripe.Charge;
 
       if (typeof charge.payment_intent === "string") {
-        await prisma?.order.update({
-          where: {
-            paymentIntentId: charge.payment_intent,
-          },
-          data: {
-            status: "complete",
-            address: charge.shipping?.address,
-          },
+        const order = await prisma.order.findUnique({
+          where: { paymentIntentId: charge.payment_intent },
+          select: { id: true },
         });
+        if (order) {
+          // Marks the order paid and deducts stock (once, even if Stripe retries).
+          await completeOrder(order.id, { address: charge.shipping?.address });
+        }
       }
 
       break;

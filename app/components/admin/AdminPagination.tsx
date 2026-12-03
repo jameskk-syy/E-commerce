@@ -57,27 +57,27 @@ const AdminPagination: React.FC<AdminPaginationProps> = ({
   const pages = getPageNumbers();
 
   return (
-    <div className="p-4 sm:px-6 py-3.5 border-t border-zinc-100 flex flex-col sm:flex-row items-center justify-between gap-3 bg-white">
+    <div className="p-4 sm:px-6 py-3.5 border-t border-surface-field flex flex-col sm:flex-row items-center justify-between gap-3 bg-white">
       {/* Entry Count Text */}
-      <div className="text-xs text-zinc-500 font-medium flex items-center gap-1.5">
+      <div className="text-xs text-ink-muted font-medium flex items-center gap-1.5">
         <span>Showing</span>
-        <strong className="text-zinc-900 font-mono font-bold">
+        <strong className="text-ink font-mono font-bold">
           {startEntry}
         </strong>
         <span>to</span>
-        <strong className="text-zinc-900 font-mono font-bold">
+        <strong className="text-ink font-mono font-bold">
           {endEntry}
         </strong>
         <span>of</span>
-        <strong className="text-zinc-900 font-mono font-bold">
+        <strong className="text-ink font-mono font-bold">
           {totalCount}
         </strong>
         <span>entries</span>
-        <span className="text-[10px] text-zinc-400 ml-1">
+        <span className="text-[10px] text-ink-muted ml-1">
           (8 per page)
         </span>
         {loading && (
-          <span className="ml-2 w-3.5 h-3.5 border-2 border-indigo-600/30 border-t-indigo-600 rounded-full animate-spin" />
+          <span className="ml-2 w-3.5 h-3.5 border-2 border-brand/30 border-t-brand rounded-full animate-spin" />
         )}
       </div>
 
@@ -88,7 +88,7 @@ const AdminPagination: React.FC<AdminPaginationProps> = ({
           type="button"
           onClick={() => onPageChange(currentPage - 1)}
           disabled={currentPage <= 1 || loading}
-          className="p-1.5 rounded-lg border border-zinc-200 text-zinc-600 hover:bg-zinc-100 disabled:opacity-30 disabled:pointer-events-none transition cursor-pointer"
+          className="p-1.5 rounded-lg border border-surface-line text-ink-soft hover:bg-surface-field disabled:opacity-30 disabled:pointer-events-none transition cursor-pointer"
           title="Previous Page"
         >
           <MdChevronLeft className="text-lg" />
@@ -101,7 +101,7 @@ const AdminPagination: React.FC<AdminPaginationProps> = ({
               return (
                 <span
                   key={`ellipsis-${idx}`}
-                  className="px-2 py-1 text-xs text-zinc-400 font-mono select-none"
+                  className="px-2 py-1 text-xs text-ink-muted font-mono select-none"
                 >
                   …
                 </span>
@@ -119,8 +119,8 @@ const AdminPagination: React.FC<AdminPaginationProps> = ({
                 disabled={loading}
                 className={`min-w-8 h-8 px-2 rounded-lg text-xs font-bold font-mono transition cursor-pointer ${
                   isActive
-                    ? "bg-zinc-950 text-white shadow-xs"
-                    : "text-zinc-600 hover:bg-zinc-100 border border-transparent hover:border-zinc-200"
+                    ? "bg-ink text-white shadow-xs"
+                    : "text-ink-soft hover:bg-surface-field border border-transparent hover:border-surface-line"
                 }`}
               >
                 {pageNum}
@@ -134,7 +134,7 @@ const AdminPagination: React.FC<AdminPaginationProps> = ({
           type="button"
           onClick={() => onPageChange(currentPage + 1)}
           disabled={currentPage >= totalPages || loading}
-          className="p-1.5 rounded-lg border border-zinc-200 text-zinc-600 hover:bg-zinc-100 disabled:opacity-30 disabled:pointer-events-none transition cursor-pointer"
+          className="p-1.5 rounded-lg border border-surface-line text-ink-soft hover:bg-surface-field disabled:opacity-30 disabled:pointer-events-none transition cursor-pointer"
           title="Next Page"
         >
           <MdChevronRight className="text-lg" />

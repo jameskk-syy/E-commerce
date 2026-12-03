@@ -56,11 +56,11 @@ const OrdersClient: React.FC<OrderClientProps> = ({ orders }) => {
     { field: "customer", headerName: "Customer Name", width: 130 },
     {
       field: "amount",
-      headerName: "Amount (KSh)",
+      headerName: "Amount (KES)",
       width: 140,
       renderCell: (params) => {
         return (
-          <div className="font-bold text-slate-800">{params.row.amount}</div>
+          <div className="font-bold text-ink">{params.row.amount}</div>
         );
       },
     },

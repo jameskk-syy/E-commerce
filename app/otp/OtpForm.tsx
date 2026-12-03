@@ -115,7 +115,7 @@ const OtpForm = () => {
       });
 
       if (callback?.ok) {
-        toast.success("Identity verified! Welcome to TechHub");
+        toast.success("Identity verified! Welcome to Brooklyn Hub");
         // Check if admin or redirect to callbackUrl
         if (emailParam.toLowerCase() === "kirugjames@gmail.com" || callbackUrl === "/admin") {
           router.push("/admin");
@@ -159,18 +159,18 @@ const OtpForm = () => {
   return (
     <div className="w-full max-w-md mx-auto p-6 sm:p-8 flex flex-col justify-center">
       {/* Top Brand & Back to Store Link */}
-      <div className="flex items-center justify-between mb-8 pb-4 border-b border-zinc-100">
+      <div className="flex items-center justify-between mb-8 pb-4 border-b border-surface-line">
         <Link href="/" className="flex items-center gap-2 group">
-          <div className="w-7 h-7 rounded-lg bg-zinc-950 text-white flex items-center justify-center font-extrabold text-xs tracking-tighter group-hover:bg-indigo-600 transition">
+          <div className="w-7 h-7 rounded-lg bg-ink text-white flex items-center justify-center font-extrabold text-xs tracking-tighter group-hover:bg-brand transition">
             TH
           </div>
-          <span className="font-extrabold text-base tracking-tight text-zinc-950">
-            tech<span className="text-indigo-600">hub</span>
+          <span className="font-extrabold text-base tracking-tight text-ink">
+            tech<span className="text-brand">hub</span>
           </span>
         </Link>
         <Link
           href="/"
-          className="text-xs font-semibold text-zinc-500 hover:text-zinc-950 transition flex items-center gap-1"
+          className="text-xs font-semibold text-ink-muted hover:text-ink transition flex items-center gap-1"
         >
           <span>Back to store</span>
           <span>&rarr;</span>
@@ -179,16 +179,16 @@ const OtpForm = () => {
 
       {/* Header */}
       <div className="mb-6">
-        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-bold bg-indigo-50 text-indigo-700 mb-3">
+        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-bold bg-brand-50 text-brand mb-3">
           <FiShield className="text-xs" />
           <span>Security Verification</span>
         </div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-zinc-950 tracking-tight">
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
           Enter Verification Code
         </h1>
-        <p className="text-xs sm:text-sm text-zinc-500 mt-1">
+        <p className="text-xs sm:text-sm text-ink-muted mt-1">
           We sent a 6-digit security code to{" "}
-          <span className="font-bold text-zinc-900">{emailParam}</span>.
+          <span className="font-bold text-ink">{emailParam}</span>.
         </p>
       </div>
 
@@ -205,7 +205,7 @@ const OtpForm = () => {
               onClick={() => copyCode(devCode)}
               className="text-amber-700 hover:text-amber-950 inline-flex items-center gap-1 font-semibold"
             >
-              {copied ? <FiCheck className="text-emerald-600" /> : <FiCopy />}
+              {copied ? <FiCheck className="text-brand" /> : <FiCopy />}
               <span>{copied ? "Copied" : "Copy"}</span>
             </button>
           </div>
@@ -251,14 +251,14 @@ const OtpForm = () => {
                 text-lg
                 sm:text-xl
                 font-extrabold
-                text-zinc-900
+                text-ink
                 border
-                border-zinc-200
+                border-surface-line
                 rounded-xl
                 bg-white
-                focus:border-indigo-600
+                focus:border-brand
                 focus:ring-2
-                focus:ring-indigo-100
+                focus:ring-brand-100
                 outline-none
                 transition
                 shadow-2xs
@@ -268,17 +268,17 @@ const OtpForm = () => {
         </div>
 
         {/* Resend Code */}
-        <div className="flex items-center justify-between text-xs text-zinc-500">
+        <div className="flex items-center justify-between text-xs text-ink-muted">
           <span>Didn&apos;t receive the email?</span>
           {resendTimer > 0 ? (
-            <span className="text-zinc-400 font-medium">
-              Resend in <span className="font-bold text-zinc-700">{resendTimer}s</span>
+            <span className="text-ink-muted font-medium">
+              Resend in <span className="font-bold text-ink-soft">{resendTimer}s</span>
             </span>
           ) : (
             <button
               type="button"
               onClick={handleResend}
-              className="text-indigo-600 font-bold hover:underline inline-flex items-center gap-1 cursor-pointer"
+              className="text-brand font-bold hover:underline inline-flex items-center gap-1 cursor-pointer"
             >
               <FiRefreshCw className="text-[11px]" />
               <span>Resend code</span>
@@ -295,8 +295,8 @@ const OtpForm = () => {
             py-3
             px-4
             rounded-xl
-            bg-zinc-950
-            hover:bg-zinc-800
+            bg-ink
+            hover:bg-ink
             text-white
             text-xs
             font-bold
@@ -317,9 +317,9 @@ const OtpForm = () => {
       </form>
 
       {/* Alternative options */}
-      <p className="text-center text-xs text-zinc-500 mt-8">
+      <p className="text-center text-xs text-ink-muted mt-8">
         Need to change account?{" "}
-        <Link href="/login" className="text-indigo-600 font-bold hover:underline">
+        <Link href="/login" className="text-brand font-bold hover:underline">
           Return to sign in
         </Link>
       </p>

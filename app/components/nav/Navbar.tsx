@@ -4,85 +4,58 @@ import CartCount from "./CartCount";
 import UserMenu from "./UserMenu";
 import { getCurrentUser } from "@/actions/getCurrentUser";
 import SearchBar from "./SearchBar";
+import getCategories from "@/actions/getCategories";
+import Logo from "./Logo";
+import CategoryChips from "./CategoryChips";
 
 const Navbar = async () => {
-  const currentUser = await getCurrentUser();
+  const [currentUser, categories] = await Promise.all([
+    getCurrentUser(),
+    getCategories({ includeEmpty: false }),
+  ]);
 
   return (
-    <header className="sticky top-0 w-full bg-white/85 backdrop-blur-xl z-30 border-b border-zinc-200/80 transition-all">
-      <div className="py-3">
+    <header className="sticky top-0 z-30 w-full">
+      {/* Top strip: one slim line on phones, full text from md up */}
+      <div className="bg-ink text-[11px] md:text-xs text-[#E6EBE8]">
         <Container>
-          <div className="flex items-center justify-between gap-4 lg:gap-8">
-            {/* Brand Logo */}
-            <Link href="/" className="flex items-center gap-2.5 shrink-0 group select-none">
-              <div className="w-9 h-9 rounded-xl bg-zinc-950 text-white flex items-center justify-center font-extrabold text-sm tracking-tighter shadow-sm group-hover:bg-indigo-600 group-hover:scale-105 transition-all duration-200">
-                TH
-              </div>
-              <div className="flex flex-col">
-                <span className="font-extrabold text-lg tracking-tight text-zinc-950 leading-tight">
-                  tech<span className="text-indigo-600">hub</span>
-                </span>
-                <span className="text-[10px] font-bold text-zinc-400 tracking-wider uppercase -mt-0.5">
-                  Kenya
-                </span>
-              </div>
-            </Link>
-
-            {/* Desktop Navigation Links */}
-            <nav className="hidden xl:flex items-center gap-1 text-xs font-semibold text-zinc-600">
-              <Link
-                href="/?category=Phone"
-                className="px-3 py-1.5 rounded-lg hover:bg-zinc-100 hover:text-zinc-950 transition"
-              >
-                Smartphones
-              </Link>
-              <Link
-                href="/?category=Laptop"
-                className="px-3 py-1.5 rounded-lg hover:bg-zinc-100 hover:text-zinc-950 transition"
-              >
-                Laptops
-              </Link>
-              <Link
-                href="/?category=Watch"
-                className="px-3 py-1.5 rounded-lg hover:bg-zinc-100 hover:text-zinc-950 transition"
-              >
-                Watches
-              </Link>
-              <Link
-                href="/?category=Accessories"
-                className="px-3 py-1.5 rounded-lg hover:bg-zinc-100 hover:text-zinc-950 transition"
-              >
-                Accessories
-              </Link>
-            </nav>
-
-            {/* Desktop Search Bar */}
-            <div className="hidden md:flex flex-1 justify-center max-w-md mx-2">
-              <SearchBar />
-            </div>
-
-            {/* Right Controls: Cart & Profile */}
-            <div className="flex items-center gap-3 sm:gap-4 shrink-0">
+          <div className="py-1.5 flex items-center justify-between gap-x-4">
+            <span className="truncate">
+              <span className="md:hidden">Pay with M-Pesa · Delivery across Kenya</span>
+              <span className="hidden md:inline">Pay with M-Pesa at checkout · Delivery across Kenya</span>
+            </span>
+            <span className="flex shrink-0 gap-4 md:gap-5">
               {currentUser?.role === "ADMIN" && (
-                <Link
-                  href="/admin"
-                  className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200/80 transition"
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-indigo-600 animate-pulse"></span>
-                  <span>Admin Panel</span>
+                <Link href="/admin" className="hidden sm:inline underline hover:text-white">
+                  Admin panel
                 </Link>
               )}
-
-              <CartCount />
-              <UserMenu currentUser={currentUser} />
-            </div>
-          </div>
-
-          {/* Mobile Search Bar Row */}
-          <div className="md:hidden mt-2.5 pt-2 border-t border-zinc-100 flex justify-center">
-            <SearchBar />
+              <Link href="/track-order" className="font-semibold text-flash md:text-inherit md:font-normal underline hover:text-white">
+                Track order
+              </Link>
+            </span>
           </div>
         </Container>
+      </div>
+
+      {/* Main header */}
+      <div className="bg-white border-b border-surface-line">
+        <Container>
+          <div className="py-2.5 flex flex-wrap items-center gap-x-6 gap-y-2.5">
+            <Logo />
+            <div className="order-3 md:order-none basis-full md:basis-auto md:flex-1">
+              <SearchBar />
+            </div>
+            <div className="ml-auto md:ml-0 flex items-center gap-1.5">
+              <UserMenu currentUser={currentUser} />
+              <CartCount />
+            </div>
+          </div>
+        </Container>
+        {/* Category chips: phone/tablet only (desktop has the side menu, as in the design) */}
+        <div className="lg:hidden">
+          <CategoryChips categories={categories.map((c) => c.label)} />
+        </div>
       </div>
     </header>
   );

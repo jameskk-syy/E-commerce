@@ -14,6 +14,8 @@ type CartContextType = {
   paymentIntent: string | null;
   cartProducts: CartProductType[] | null;
   handleAddProductToCart: (product: CartProductType) => void;
+  /** Adds `qty` of a product, merging with its cart line if it is already there (max 99). */
+  handleAddQuantity: (product: CartProductType, qty: number) => void;
   removeProductFromCart: (product: CartProductType) => void;
   handleCartQtyIncrease: (product: CartProductType) => void;
   handleCartQtyDecrease: (product: CartProductType) => void;
@@ -49,6 +51,24 @@ export const CartContextProvider = (props: Props) => {
       //add the cart items to local storage for persistence!
       localStorage.setItem("techHubCartItems", JSON.stringify(updatedCart));
       return updatedCart;
+    });
+  }, []);
+
+  const handleAddQuantity = useCallback((product: CartProductType, qty: number) => {
+    const n = Math.max(1, Math.min(99, Math.floor(qty) || 1));
+    setCartProducts((prev) => {
+      const cart = prev ? [...prev] : [];
+      const i = cart.findIndex((item) => item.id === product.id);
+      if (i > -1) {
+        const total = Math.min(99, cart[i].quantity + n);
+        cart[i] = { ...cart[i], quantity: total };
+        toast.success(`Cart updated: ${total} in cart`, { id: `cart-${product.id}` });
+      } else {
+        cart.push({ ...product, quantity: n });
+        toast.success(n > 1 ? `${n} added to cart` : "Added to cart", { id: `cart-${product.id}` });
+      }
+      localStorage.setItem("techHubCartItems", JSON.stringify(cart));
+      return cart;
     });
   }, []);
 
@@ -187,6 +207,7 @@ export const CartContextProvider = (props: Props) => {
     cartTotalQty,
     cartProducts,
     handleAddProductToCart,
+    handleAddQuantity,
     removeProductFromCart,
     handleCartQtyIncrease,
     handleCartQtyDecrease,

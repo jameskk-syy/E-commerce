@@ -9,7 +9,7 @@ const BackDrop: React.FC<BackDropProps> = ({ onClick }) => {
     <div
       onClick={onClick}
       className="z-20 
-      bg-slate-200
+      bg-surface-line
       opacity-50
       w-screen
       h-screen

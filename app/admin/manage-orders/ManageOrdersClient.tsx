@@ -128,71 +128,71 @@ const ManageOrdersClient: React.FC<ManageOrdersClientProps> = ({
   );
 
   return (
-    <div className="w-full space-y-6">
+    <div className="w-full space-y-3 sm:space-y-6">
       {/* Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-zinc-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 pb-3 sm:pb-6 border-b border-surface-line">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="w-2.5 h-2.5 rounded-full bg-indigo-600 animate-pulse" />
-            <h1 className="text-xl sm:text-2xl font-black text-zinc-950 tracking-tight">
+            <span className="w-2.5 h-2.5 rounded-full bg-brand animate-pulse" />
+            <h1 className="text-xl sm:text-2xl font-extrabold text-ink tracking-tight">
               Orders & Delivery Fulfillment
             </h1>
           </div>
-          <p className="text-xs text-zinc-500 font-medium">
+          <p className="hidden sm:block text-xs text-ink-muted font-medium">
             Track customer orders, phone numbers, M-Pesa payments, and manage fulfillment dispatch with 8-per-page backend pagination.
           </p>
         </div>
       </div>
 
       {/* 5 Top Statistic Cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-5 gap-3.5">
-        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-zinc-200/80 shadow-xs">
-          <div className="flex items-center justify-between text-zinc-400 mb-2">
-            <span className="text-[11px] font-bold text-zinc-500 uppercase tracking-wider">
+      <div className="grid grid-cols-2 lg:grid-cols-5 gap-2.5 sm:gap-3.5">
+        <div className="p-3 sm:p-5 rounded-2xl bg-white border border-surface-line/80 shadow-xs">
+          <div className="flex items-center justify-between text-ink-muted mb-2">
+            <span className="text-[11px] font-bold text-ink-muted uppercase tracking-wider">
               Total Orders
             </span>
-            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-zinc-100 flex items-center justify-center text-zinc-700">
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-surface-field flex items-center justify-center text-ink-soft">
               <MdShoppingBag className="text-base" />
             </div>
           </div>
-          <div className="text-xl sm:text-2xl font-black text-zinc-950">
+          <div className="text-xl sm:text-2xl font-extrabold text-ink">
             {stats.totalOrders}
           </div>
-          <span className="text-[10px] text-zinc-400 mt-1 block">
+          <span className="hidden sm:block text-[10px] text-ink-muted mt-1">
             All customer checkout records
           </span>
         </div>
 
-        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-zinc-200/80 shadow-xs">
-          <div className="flex items-center justify-between text-emerald-600 mb-2">
-            <span className="text-[11px] font-bold text-zinc-500 uppercase tracking-wider">
+        <div className="p-3 sm:p-5 rounded-2xl bg-white border border-surface-line/80 shadow-xs">
+          <div className="flex items-center justify-between text-brand mb-2">
+            <span className="text-[11px] font-bold text-ink-muted uppercase tracking-wider">
               Gross Sales
             </span>
-            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-emerald-50 flex items-center justify-center text-emerald-600">
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-brand-50 flex items-center justify-center text-brand">
               <MdPayments className="text-base" />
             </div>
           </div>
-          <div className="text-xl sm:text-2xl font-black text-zinc-950">
+          <div className="text-xl sm:text-2xl font-extrabold text-ink">
             {formatPrice(stats.totalRevenue)}
           </div>
-          <span className="text-[10px] text-emerald-600 font-bold mt-1 block">
+          <span className="hidden sm:block text-[10px] text-brand font-bold mt-1">
             Paid & Verified
           </span>
         </div>
 
-        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-zinc-200/80 shadow-xs">
-          <div className="flex items-center justify-between text-emerald-600 mb-2">
-            <span className="text-[11px] font-bold text-zinc-500 uppercase tracking-wider">
+        <div className="p-3 sm:p-5 rounded-2xl bg-white border border-surface-line/80 shadow-xs">
+          <div className="flex items-center justify-between text-brand mb-2">
+            <span className="text-[11px] font-bold text-ink-muted uppercase tracking-wider">
               Delivered
             </span>
-            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-emerald-50 flex items-center justify-center text-emerald-600">
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-brand-50 flex items-center justify-center text-brand">
               <MdCheckCircle className="text-base" />
             </div>
           </div>
-          <div className="text-xl sm:text-2xl font-black text-emerald-600">
+          <div className="text-xl sm:text-2xl font-extrabold text-brand">
             {stats.deliveredCount}
           </div>
-          <span className="text-[10px] text-zinc-400 mt-1 block">
+          <span className="hidden sm:block text-[10px] text-ink-muted mt-1">
             {stats.totalOrders > 0
               ? `${Math.round(
                   (stats.deliveredCount / stats.totalOrders) * 100
@@ -201,53 +201,53 @@ const ManageOrdersClient: React.FC<ManageOrdersClientProps> = ({
           </span>
         </div>
 
-        <div className="p-4 sm:p-5 rounded-2xl border border-zinc-200/80 shadow-xs">
+        <div className="p-3 sm:p-5 rounded-2xl border border-surface-line/80 shadow-xs">
           <div className="flex items-center justify-between text-amber-600 mb-2">
-            <span className="text-[11px] font-bold text-zinc-500 uppercase tracking-wider">
+            <span className="text-[11px] font-bold text-ink-muted uppercase tracking-wider">
               Needs Dispatch
             </span>
             <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-amber-50 flex items-center justify-center text-amber-600">
               <MdHourglassTop className="text-base" />
             </div>
           </div>
-          <div className="text-xl sm:text-2xl font-black text-amber-600">
+          <div className="text-xl sm:text-2xl font-extrabold text-amber-600">
             {stats.pendingDeliveryCount}
           </div>
-          <span className="text-[10px] text-amber-600 font-medium mt-1 block">
+          <span className="hidden sm:block text-[10px] text-amber-600 font-medium mt-1">
             Awaiting rider or packing
           </span>
         </div>
 
-        <div className="col-span-2 lg:col-span-1 p-4 sm:p-5 rounded-2xl bg-white border border-zinc-200/80 shadow-xs">
-          <div className="flex items-center justify-between text-indigo-600 mb-2">
-            <span className="text-[11px] font-bold text-zinc-500 uppercase tracking-wider">
+        <div className="col-span-2 lg:col-span-1 p-3 sm:p-5 rounded-2xl bg-white border border-surface-line/80 shadow-xs">
+          <div className="flex items-center justify-between text-brand mb-2">
+            <span className="text-[11px] font-bold text-ink-muted uppercase tracking-wider">
               M-Pesa Paid
             </span>
-            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600">
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-brand-50 flex items-center justify-center text-brand">
               <MdCheckCircle className="text-base" />
             </div>
           </div>
-          <div className="text-xl sm:text-2xl font-black text-indigo-600">
+          <div className="text-xl sm:text-2xl font-extrabold text-brand">
             {stats.mpesaPaidCount}
           </div>
-          <span className="text-[10px] text-zinc-400 mt-1 block">
+          <span className="hidden sm:block text-[10px] text-ink-muted mt-1">
             STK & Till verified orders
           </span>
         </div>
       </div>
 
       {/* Main Table Card */}
-      <div className="bg-white rounded-2xl border border-zinc-200/80 shadow-xs overflow-hidden">
+      <div className="bg-white rounded-2xl border border-surface-line/80 shadow-xs overflow-hidden">
         {/* Table Filter Bar */}
-        <div className="p-4 sm:p-5 border-b border-zinc-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="p-3 sm:p-5 border-b border-surface-field flex flex-col md:flex-row md:items-center justify-between gap-2.5 sm:gap-4">
           <div className="relative w-full md:w-96">
-            <MdSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 text-base" />
+            <MdSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-muted text-base" />
             <input
               type="text"
-              placeholder="Search phone number (254...), name, receipt, order ID..."
+              placeholder="Search phone, name, receipt, order ID…"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 bg-zinc-50 border border-zinc-200 rounded-xl text-xs text-zinc-900 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition"
+              className="w-full pl-10 pr-4 py-2 bg-surface border border-surface-line rounded-xl text-xs text-ink focus:outline-hidden focus:ring-2 focus:ring-brand/20 focus:border-brand transition"
             />
           </div>
 
@@ -267,8 +267,8 @@ const ManageOrdersClient: React.FC<ManageOrdersClientProps> = ({
                 }}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap cursor-pointer ${
                   statusFilter === tab.id
-                    ? "bg-zinc-950 text-white shadow-xs"
-                    : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200"
+                    ? "bg-ink text-white shadow-xs"
+                    : "bg-surface-field text-ink-soft hover:bg-surface-line"
                 }`}
               >
                 {tab.label}
@@ -277,11 +277,111 @@ const ManageOrdersClient: React.FC<ManageOrdersClientProps> = ({
           </div>
         </div>
 
-        {/* Data Table */}
-        <div className="overflow-x-auto">
+        {/* Phones: one compact card per order */}
+        <ul className="md:hidden m-0 p-0 list-none divide-y divide-surface-field">
+          {loading && orders.length === 0 ? (
+            <li className="py-10 text-center text-xs font-bold text-ink-muted">Loading orders…</li>
+          ) : orders.length === 0 ? (
+            <li className="py-10 text-center text-xs font-bold text-ink-muted">No orders found</li>
+          ) : (
+            orders.map((order: any) => {
+              const customerName = order.customerName || order.user?.name || "Guest Customer";
+              const isDelivered = order.deliveryStatus === "delivered";
+              const isDispatched = order.deliveryStatus === "dispatched";
+              const paid = order.status === "complete";
+              return (
+                <li key={order.id} className="p-3 flex flex-col gap-2">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1.5">
+                        <span className="font-mono text-xs font-bold text-ink">#{order.id.slice(-6).toUpperCase()}</span>
+                        <span className="text-[10px] text-ink-muted">· {moment(order.createDate).fromNow()}</span>
+                      </div>
+                      <div className="text-[13px] font-bold text-ink truncate">{customerName}</div>
+                      <div className="flex items-center gap-1 font-mono text-[11px] text-ink-soft">
+                        <MdPhone className="text-ink-muted text-xs shrink-0" />
+                        {order.phoneNumber || "—"}
+                      </div>
+                    </div>
+                    <div className="text-right shrink-0">
+                      <div className="font-extrabold text-sm text-ink">{formatPrice(order.amount)}</div>
+                      <div className="flex flex-col items-end gap-1 mt-1">
+                        <span
+                          className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold border ${
+                            paid
+                              ? "bg-brand-50 text-brand-800 border-brand-200"
+                              : order.status === "failed"
+                              ? "bg-sale-100 text-sale-text border-[#F3CDB4]"
+                              : "bg-amber-50 text-amber-700 border-amber-200"
+                          }`}
+                        >
+                          {paid ? "Paid" : order.status || "Pending"}
+                        </span>
+                        <span
+                          className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold border ${
+                            isDelivered
+                              ? "bg-brand-50 text-brand-800 border-brand-200"
+                              : isDispatched
+                              ? "bg-blue-50 text-blue-800 border-blue-200"
+                              : "bg-amber-50 text-amber-800 border-amber-200"
+                          }`}
+                        >
+                          {isDelivered ? "Delivered" : isDispatched ? "Dispatched" : "Not delivered"}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                  {order.mpesaReceipt && (
+                    <div className="font-mono text-[10px] text-ink-muted truncate">M-Pesa: {order.mpesaReceipt}</div>
+                  )}
+                  <div className="grid grid-cols-3 gap-1.5">
+                    {!isDelivered && !isDispatched ? (
+                      <button
+                        type="button"
+                        onClick={() => handleUpdateDelivery(order.id, "dispatched")}
+                        className="h-8 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 text-[11px] font-bold flex items-center justify-center gap-1"
+                      >
+                        <MdDeliveryDining className="text-sm" /> Dispatch
+                      </button>
+                    ) : (
+                      <span />
+                    )}
+                    {!isDelivered ? (
+                      <button
+                        type="button"
+                        onClick={() => handleUpdateDelivery(order.id, "delivered")}
+                        className="h-8 rounded-lg bg-brand-50 text-brand-800 border border-brand-200 text-[11px] font-bold flex items-center justify-center gap-1"
+                      >
+                        <MdDone className="text-xs" /> Delivered
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => handleUpdateDelivery(order.id, "pending")}
+                        className="h-8 rounded-lg bg-surface-field text-ink-soft text-[11px] font-bold"
+                      >
+                        Revert
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => router.push(`/order/${order.id}`)}
+                      className="h-8 rounded-lg bg-surface-field text-ink-soft text-[11px] font-bold flex items-center justify-center gap-1"
+                    >
+                      <MdRemoveRedEye className="text-sm" /> View
+                    </button>
+                  </div>
+                </li>
+              );
+            })
+          )}
+        </ul>
+
+        {/* Data Table (tablet and desktop) */}
+        <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-zinc-50/70 border-b border-zinc-100 text-[11px] font-bold text-zinc-500 uppercase tracking-wider">
+              <tr className="bg-surface/70 border-b border-surface-field text-[11px] font-bold text-ink-muted uppercase tracking-wider">
                 <th className="py-3.5 px-4">Order ID & Date</th>
                 <th className="py-3.5 px-4">Customer</th>
                 <th className="py-3.5 px-4">Phone Number</th>
@@ -291,19 +391,19 @@ const ManageOrdersClient: React.FC<ManageOrdersClientProps> = ({
                 <th className="py-3.5 px-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-zinc-100 text-xs">
+            <tbody className="divide-y divide-surface-field text-xs">
               {loading && orders.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="py-14 text-center text-zinc-400">
-                    <span className="w-6 h-6 border-2 border-indigo-600/30 border-t-indigo-600 rounded-full animate-spin inline-block mb-2" />
-                    <p className="font-bold text-zinc-600 text-xs">Loading orders...</p>
+                  <td colSpan={7} className="py-14 text-center text-ink-muted">
+                    <span className="w-6 h-6 border-2 border-brand/30 border-t-brand rounded-full animate-spin inline-block mb-2" />
+                    <p className="font-bold text-ink-soft text-xs">Loading orders...</p>
                   </td>
                 </tr>
               ) : orders.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="py-14 text-center text-zinc-400">
-                    <MdShoppingBag className="mx-auto text-4xl mb-2 text-zinc-300" />
-                    <p className="font-bold text-zinc-600">No orders found</p>
+                  <td colSpan={7} className="py-14 text-center text-ink-muted">
+                    <MdShoppingBag className="mx-auto text-4xl mb-2 text-surface-strong" />
+                    <p className="font-bold text-ink-soft">No orders found</p>
                     <p className="text-[11px] mt-0.5">
                       {searchTerm
                         ? "Try searching by a different phone number or name"
@@ -322,14 +422,14 @@ const ManageOrdersClient: React.FC<ManageOrdersClientProps> = ({
                   return (
                     <tr
                       key={order.id}
-                      className="hover:bg-zinc-50/70 transition group"
+                      className="hover:bg-surface/70 transition group"
                     >
                       {/* ID & Date */}
                       <td className="py-3.5 px-4">
-                        <div className="font-mono text-xs font-bold text-zinc-950">
+                        <div className="font-mono text-xs font-bold text-ink">
                           #{order.id.slice(-6).toUpperCase()}
                         </div>
-                        <span className="text-[10px] text-zinc-400">
+                        <span className="text-[10px] text-ink-muted">
                           {moment(order.createDate).fromNow()}
                         </span>
                       </td>
@@ -337,18 +437,18 @@ const ManageOrdersClient: React.FC<ManageOrdersClientProps> = ({
                       {/* Customer */}
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-2">
-                          <div className="w-7 h-7 rounded-full bg-zinc-100 flex items-center justify-center text-zinc-600 shrink-0 font-bold text-[11px]">
+                          <div className="w-7 h-7 rounded-full bg-surface-field flex items-center justify-center text-ink-soft shrink-0 font-bold text-[11px]">
                             {customerName.charAt(0).toUpperCase()}
                           </div>
                           <div className="min-w-0 max-w-[160px]">
                             <span
-                              className="font-bold text-zinc-900 block truncate"
+                              className="font-bold text-ink block truncate"
                               title={customerName}
                             >
                               {customerName}
                             </span>
                             <span
-                              className="text-[10px] text-zinc-400 block truncate"
+                              className="text-[10px] text-ink-muted block truncate"
                               title={order.customerEmail || order.user?.email || ""}
                             >
                               {order.customerEmail || order.user?.email || "No email"}
@@ -359,14 +459,14 @@ const ManageOrdersClient: React.FC<ManageOrdersClientProps> = ({
 
                       {/* Phone */}
                       <td className="py-3.5 px-4">
-                        <div className="flex items-center gap-1.5 font-mono text-xs font-bold text-zinc-800">
-                          <MdPhone className="text-zinc-400 text-xs shrink-0" />
+                        <div className="flex items-center gap-1.5 font-mono text-xs font-bold text-ink">
+                          <MdPhone className="text-ink-muted text-xs shrink-0" />
                           <span>{phone}</span>
                         </div>
                       </td>
 
                       {/* Amount */}
-                      <td className="py-3.5 px-4 font-black font-mono text-zinc-950">
+                      <td className="py-3.5 px-4 font-extrabold font-mono text-ink">
                         {formatPrice(order.amount)}
                       </td>
 
@@ -376,14 +476,14 @@ const ManageOrdersClient: React.FC<ManageOrdersClientProps> = ({
                           <span
                             className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${
                               order.status === "complete"
-                                ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                                ? "bg-brand-50 text-brand-800 border border-brand-200"
                                 : "bg-amber-50 text-amber-700 border border-amber-200"
                             }`}
                           >
                             <span
                               className={`w-1.5 h-1.5 rounded-full ${
                                 order.status === "complete"
-                                  ? "bg-emerald-500"
+                                  ? "bg-brand"
                                   : "bg-amber-500"
                               }`}
                             />
@@ -395,7 +495,7 @@ const ManageOrdersClient: React.FC<ManageOrdersClientProps> = ({
                           </span>
 
                           {order.mpesaReceipt && (
-                            <div className="font-mono text-[10px] text-zinc-500 truncate max-w-[120px]" title={order.mpesaReceipt}>
+                            <div className="font-mono text-[10px] text-ink-muted truncate max-w-[120px]" title={order.mpesaReceipt}>
                               M-Pesa: {order.mpesaReceipt}
                             </div>
                           )}
@@ -407,7 +507,7 @@ const ManageOrdersClient: React.FC<ManageOrdersClientProps> = ({
                         <span
                           className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold ${
                             isDelivered
-                              ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                              ? "bg-brand-50 text-brand-800 border border-brand-200"
                               : isDispatched
                               ? "bg-blue-50 text-blue-800 border border-blue-200"
                               : "bg-amber-50 text-amber-800 border border-amber-200"
@@ -416,7 +516,7 @@ const ManageOrdersClient: React.FC<ManageOrdersClientProps> = ({
                           <span
                             className={`w-1.5 h-1.5 rounded-full ${
                               isDelivered
-                                ? "bg-emerald-500"
+                                ? "bg-brand"
                                 : isDispatched
                                 ? "bg-blue-500"
                                 : "bg-amber-500"
@@ -441,7 +541,7 @@ const ManageOrdersClient: React.FC<ManageOrdersClientProps> = ({
                                 handleUpdateDelivery(order.id, "delivered")
                               }
                               title="Mark as Delivered"
-                              className="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-[11px] font-bold transition cursor-pointer flex items-center gap-1"
+                              className="px-2.5 py-1 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-800 border border-brand-200 text-[11px] font-bold transition cursor-pointer flex items-center gap-1"
                             >
                               <MdDone className="text-xs" />
                               <span>Delivered</span>
@@ -452,7 +552,7 @@ const ManageOrdersClient: React.FC<ManageOrdersClientProps> = ({
                                 handleUpdateDelivery(order.id, "pending")
                               }
                               title="Revert to Not Delivered"
-                              className="px-2 py-1 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-zinc-700 text-[10px] font-bold transition cursor-pointer"
+                              className="px-2 py-1 rounded-lg bg-surface-field hover:bg-surface-line text-ink-soft text-[10px] font-bold transition cursor-pointer"
                             >
                               Revert
                             </button>
@@ -473,7 +573,7 @@ const ManageOrdersClient: React.FC<ManageOrdersClientProps> = ({
                           <button
                             onClick={() => router.push(`/order/${order.id}`)}
                             title="View Full Order Summary"
-                            className="p-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-zinc-700 transition cursor-pointer"
+                            className="p-1.5 rounded-lg bg-surface-field hover:bg-surface-line text-ink-soft transition cursor-pointer"
                           >
                             <MdRemoveRedEye className="text-sm" />
                           </button>

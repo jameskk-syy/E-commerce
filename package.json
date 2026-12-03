@@ -10,6 +10,7 @@
     "db:init": "node scripts/init-db.js",
     "db:purge": "node scripts/purge-db.js",
     "seed": "node prisma/seed.js",
+    "seed:design": "node prisma/seed-design.js",
     "lint": "next lint",
     "postinstall": "prisma generate"
   },

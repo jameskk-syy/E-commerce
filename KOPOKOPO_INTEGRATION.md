@@ -33,7 +33,7 @@ sequenceDiagram
     Customer->>Frontend: Enter Phone (+2547...) & Click "Pay with M-Pesa"
     Frontend->>Server: POST /api/kopokopo/stk { items, phone, address }
     Server->>DB: Create Order (status: "pending")
-    Server->>K2: OAuth 2.0 Token + POST /api/v4/incoming_payments
+    Server->>K2: OAuth 2.0 Token + POST /api/v1/incoming_payments
     K2-->>Server: 201 Created (Location Header with Request ID)
     Server-->>Frontend: 200 OK (orderId returned)
     Frontend->>Frontend: Display "Waiting for PIN" card & start polling status

@@ -1,76 +1,110 @@
 export const revalidate = 0;
 
-import Container from "./components/Container";
-import HomeBunner from "./components/HomeBunner";
-import ProductCard from "./components/products/ProductCard";
-import FilterSidebar from "./components/products/FilterSidebar";
-import ProductGridHeader from "./components/products/ProductGridHeader";
-import getProducts, { IProductParams } from "@/actions/getProducts";
-import getCategories from "@/actions/getCategories";
-import getBanners from "@/actions/getBanners";
 import Link from "next/link";
 import { FiInbox } from "react-icons/fi";
+import Container from "./components/Container";
+import PagedProductGrid from "./components/products/PagedProductGrid";
+import ProductGridHeader from "./components/products/ProductGridHeader";
+import HomeDesktop from "./components/home/HomeDesktop";
+import HomeMobile from "./components/home/HomeMobile";
+import { HomeData } from "./components/home/homeTypes";
+import { getProductsPage, IProductParams } from "@/actions/getProducts";
+import getCategories from "@/actions/getCategories";
+import getBanners from "@/actions/getBanners";
+import { getDiscountedProducts, getLiveFlashSales } from "@/actions/getDeals";
 
 interface HomeProps {
   searchParams: IProductParams;
 }
 
 export default async function Home({ searchParams }: HomeProps) {
-  const [products, categories, banners] = await Promise.all([
-    getProducts(searchParams),
-    getCategories(),
-    getBanners(),
-  ]);
+  const params = searchParams || {};
+  // "page" alone keeps the home sections (it pages "Recommended for you").
+  const hasQuery = Object.entries(params).some(([k, v]) => k !== "page" && v !== undefined && v !== "");
 
-  const hasBanners = Boolean(banners && banners.length > 0);
+  if (!hasQuery) {
+    const [categories, banners, flash, deals, products] = await Promise.all([
+      getCategories(),
+      getBanners(),
+      getLiveFlashSales(12),
+      getDiscountedProducts(12),
+      getProductsPage({ page: params.page }),
+    ]);
+
+    const data: HomeData = {
+      categories: categories.map((c) => c.label),
+      banners: banners.map((b) => ({
+        id: b.id,
+        title: b.title,
+        subtitle: b.subtitle,
+        badge: b.badge,
+        discount: b.discount,
+        link: b.link,
+        image: b.image,
+      })),
+      flash,
+      flashEndsAt: flash[0]?.flashSaleEnd ? new Date(flash[0].flashSaleEnd).toISOString() : null,
+      deals,
+      recommended: products,
+    };
+
+    return (
+      <>
+        <div className="hidden lg:block">
+          <HomeDesktop {...data} />
+        </div>
+        <div className="lg:hidden">
+          <HomeMobile {...data} />
+        </div>
+      </>
+    );
+  }
+
+  // Search, category or "See all deals" results: a plain grid, no sidebar.
+  const result = await getProductsPage(params);
+  // Filters without "page", so page links and "load more" keep them.
+  const query: Record<string, string> = {};
+  for (const [k, v] of Object.entries(params)) {
+    if (k !== "page" && v !== undefined && v !== null && v !== "") query[k] = String(v);
+  }
+
+  const title = params.searchTerm
+    ? `Results for “${params.searchTerm}”`
+    : params.sort === "deals"
+    ? "Top deals"
+    : params.category && params.category !== "All"
+    ? params.category
+    : "All products";
 
   return (
-    <div className="py-6 md:py-8 bg-zinc-50/50 min-h-screen">
+    <div className="py-4 pb-6 lg:pb-10">
       <Container>
-        {/* Dynamic Neo-minimalist Hero Banner Carousel */}
-        {hasBanners && <HomeBunner banners={banners} />}
+        <section className="bg-white rounded-xl p-3 sm:p-4">
+          <h1 className="m-0 mb-2 text-lg font-extrabold text-ink">{title}</h1>
+          <ProductGridHeader totalCount={result.total} />
 
-        {/* Storefront Content with Sidebar on Left */}
-        <div
-          id="products-section"
-          className={`flex flex-col lg:flex-row gap-8 items-start ${
-            hasBanners ? "pt-4" : "pt-0"
-          }`}
-        >
-          {/* Left Column: Filter Sidebar */}
-          <FilterSidebar categories={categories} totalCount={products?.length || 0} />
-
-          {/* Right Column: Header & Product Grid */}
-          <main className="flex-1 w-full">
-            <ProductGridHeader totalCount={products?.length || 0} />
-
-            {products && products.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 xl:grid-cols-3 gap-5">
-                {products.map((product: any) => (
-                  <ProductCard data={product} key={product.id} />
-                ))}
+          {result.items.length > 0 ? (
+            <PagedProductGrid
+              {...result}
+              query={query}
+              mode="auto"
+              variant="deal"
+              size="lg"
+              className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-[repeat(auto-fill,minmax(172px,1fr))] gap-2.5 lg:gap-3"
+            />
+          ) : (
+            <div className="py-10 text-center flex flex-col items-center">
+              <div className="w-12 h-12 rounded-full bg-surface-field flex items-center justify-center text-ink-muted text-xl mb-3">
+                <FiInbox aria-hidden="true" />
               </div>
-            ) : (
-              <div className="bg-white rounded-2xl border border-zinc-200/80 p-12 text-center flex flex-col items-center justify-center my-6">
-                <div className="w-14 h-14 rounded-full bg-zinc-100 flex items-center justify-center text-zinc-400 text-2xl mb-4">
-                  <FiInbox />
-                </div>
-                <h3 className="font-bold text-lg text-zinc-900 mb-1">
-                  No products found
-                </h3>
-                <p className="text-sm text-zinc-500 max-w-sm mb-6">
-                  No devices matched your selected filters. Try loosening your criteria or search term.
-                </p>
-                <Link
-                  href="/"
-                  className="px-5 py-2.5 rounded-xl bg-zinc-950 text-white text-xs font-semibold hover:bg-zinc-800 transition"
-                >
-                  Reset All Filters
-                </Link>
-              </div>
-            )}
-          </main>
-        </div>
+              <h2 className="font-bold text-base text-ink mb-1">No products found</h2>
+              <p className="text-[13px] text-ink-soft max-w-sm mb-4">Try a different category or search term.</p>
+              <Link href="/" className="h-9 px-4 rounded-[9px] bg-brand hover:bg-brand-800 text-white text-[13px] font-bold flex items-center">
+                Back to home
+              </Link>
+            </div>
+          )}
+        </section>
       </Container>
     </div>
   );

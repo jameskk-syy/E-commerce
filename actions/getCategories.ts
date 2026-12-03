@@ -5,51 +5,47 @@ export interface CategoryItem {
   count?: number;
 }
 
-export default async function getCategories(): Promise<CategoryItem[]> {
+/**
+ * Categories come only from the database: the Category table (managed in
+ * Admin › Categories) plus any category name already used by a product.
+ * Nothing is hardcoded; an empty store shows just "All".
+ */
+export default async function getCategories(
+  options: { includeEmpty?: boolean } = {}
+): Promise<CategoryItem[]> {
+  const { includeEmpty = true } = options;
   try {
-    // 1. Get explicit categories created in the Category model
-    const dbCategories = await prisma.category.findMany({
-      orderBy: { name: "asc" },
+    const [dbCategories, grouped] = await Promise.all([
+      prisma.category.findMany({
+        orderBy: { name: "asc" },
+        select: { name: true },
+      }),
+      prisma.product.groupBy({
+        by: ["category"],
+        _count: { _all: true },
+      }),
+    ]);
+
+    const counts = new Map<string, number>();
+    grouped.forEach((g) => {
+      if (g.category) counts.set(g.category, g._count._all);
     });
 
-    // 2. Get distinct categories from products
-    const productCategories = await prisma.product.findMany({
-      select: { category: true },
-      distinct: ["category"],
-    });
+    const names: string[] = dbCategories.map((c) => c.name);
+    // Product categories missing from the Category table go after, A–Z.
+    Array.from(counts.keys())
+      .filter((n) => !names.includes(n))
+      .sort((a, b) => a.localeCompare(b))
+      .forEach((n) => names.push(n));
 
-    // 3. Collect all category names
-    const categorySet = new Set<string>();
+    const list = names
+      .map((label) => ({ label, count: counts.get(label) ?? 0 }))
+      .filter((c) => includeEmpty || c.count > 0);
 
-    // Defaults
-    ["Phone", "Laptop", "Desktop", "Watch", "Tv", "Accessories"].forEach((c) =>
-      categorySet.add(c)
-    );
-
-    dbCategories.forEach((c) => categorySet.add(c.name));
-    productCategories.forEach((p) => {
-      if (p.category) categorySet.add(p.category);
-    });
-
-    // Convert to sorted list
-    const categoryList = Array.from(categorySet).sort();
-
-    return [
-      { label: "All" },
-      ...categoryList.map((label) => ({ label })),
-    ];
+    const total = Array.from(counts.values()).reduce((a, b) => a + b, 0);
+    return [{ label: "All", count: total }, ...list];
   } catch (error) {
     console.error("Error fetching categories:", error);
-    // Fallback to defaults
-    return [
-      { label: "All" },
-      { label: "Phone" },
-      { label: "Laptop" },
-      { label: "Desktop" },
-      { label: "Watch" },
-      { label: "Tv" },
-      { label: "Accessories" },
-    ];
+    return [{ label: "All" }];
   }
 }
-

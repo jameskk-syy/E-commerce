@@ -1,159 +1,94 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Image from "next/image";
 import Link from "next/link";
-import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 
 interface HomeBunnerProps {
   banners?: any[];
 }
 
+/**
+ * Dark hero banner from the design (#14201C with a green circle).
+ * Slides come from Admin › Carousel Banners; with none, a default M-Pesa slide shows.
+ */
 const HomeBunner: React.FC<HomeBunnerProps> = ({ banners = [] }) => {
-  // If no banners from backend, completely hide component
-  if (!banners || banners.length === 0) {
-    return null;
-  }
-
-  return <HomeBunnerContent banners={banners} />;
-};
-
-const HomeBunnerContent: React.FC<{ banners: any[] }> = ({ banners }) => {
+  const slides =
+    banners && banners.length > 0
+      ? banners
+      : [
+          {
+            id: "default",
+            badge: "Pay with M-Pesa",
+            title: "Checkout in one tap with an M-Pesa prompt",
+            subtitle: null,
+            link: "/#products-section",
+            image: null,
+          },
+        ];
   const [current, setCurrent] = useState(0);
 
-  // Auto-play carousel if more than 1 banner
   useEffect(() => {
-    if (banners.length <= 1) return;
-
-    const timer = setInterval(() => {
-      setCurrent((prev) => (prev + 1) % banners.length);
-    }, 5500);
-
+    if (slides.length <= 1) return;
+    const timer = setInterval(() => setCurrent((p) => (p + 1) % slides.length), 6000);
     return () => clearInterval(timer);
-  }, [banners.length]);
+  }, [slides.length]);
 
-  const nextSlide = () => {
-    setCurrent((prev) => (prev + 1) % banners.length);
-  };
-
-  const prevSlide = () => {
-    setCurrent((prev) => (prev - 1 + banners.length) % banners.length);
-  };
-
-  const currentBanner = banners[current] || banners[0];
-  const isBase64 =
-    currentBanner?.image && currentBanner.image.startsWith("data:");
-
-  if (!currentBanner) return null;
+  const b = slides[current] || slides[0];
 
   return (
-    <div className="relative bg-white border border-zinc-200/80 rounded-2xl md:rounded-3xl mb-8 overflow-hidden shadow-xs group">
-      {/* Subtle ambient lighting */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-50/60 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20"></div>
+    <div className="relative h-full min-h-[300px] lg:min-h-[340px] rounded-2xl bg-ink text-white overflow-hidden">
+      <div aria-hidden="true" className="absolute -right-16 -top-10 w-[360px] h-[360px] rounded-full bg-brand" />
 
-      {/* Main Slide Content */}
-      <div className="relative z-10 px-6 py-10 md:px-12 md:py-14 flex flex-col md:flex-row items-center justify-between gap-8 min-h-[340px]">
-        {/* Text Area */}
-        <div className="flex-1 max-w-xl text-center md:text-left">
-          {currentBanner.badge && (
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-100 border border-zinc-200 text-zinc-800 text-xs font-semibold mb-4">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              {currentBanner.badge}
-            </div>
+      <div className="relative h-full p-7 sm:p-10 flex items-center gap-6">
+        <div className="flex-1 min-w-0 flex flex-col gap-3.5 max-w-[460px]">
+          {b.badge && (
+            <span className="text-[13px] font-bold tracking-[0.08em] uppercase text-flash">{b.badge}</span>
           )}
-
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-zinc-950 mb-3 leading-tight transition-all duration-500">
-            {currentBanner.title}
-          </h1>
-
-          {currentBanner.subtitle && (
-            <p className="text-sm md:text-base text-zinc-600 mb-6 font-normal max-w-md leading-relaxed">
-              {currentBanner.subtitle}
-            </p>
-          )}
-
-          <div className="flex items-center justify-center md:justify-start gap-3">
+          <h1 className="m-0 text-3xl sm:text-[40px] leading-[1.1] font-extrabold">{b.title}</h1>
+          {b.subtitle && <p className="text-[15px] text-ink-mist leading-relaxed">{b.subtitle}</p>}
+          <div className="flex flex-wrap items-center gap-3 pt-1">
             <Link
-              href={currentBanner.link || "/#products-section"}
-              className="px-5 py-2.5 rounded-xl bg-zinc-950 text-white text-xs font-semibold hover:bg-zinc-800 transition shadow-sm"
+              href={b.link || "/#products-section"}
+              className="bg-flash text-ink font-bold text-[15px] px-[22px] py-[13px] rounded-[10px] hover:brightness-95"
             >
-              Shop Collection →
+              Shop now
             </Link>
-
-            {currentBanner.discount && (
-              <span className="px-3.5 py-2 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs font-extrabold tracking-wider">
-                {currentBanner.discount}
-              </span>
+            {b.discount && (
+              <span className="px-3 py-2 rounded-[10px] border border-white/25 text-sm font-extrabold">{b.discount}</span>
             )}
           </div>
         </div>
 
-        {/* Image Area */}
-        <div className="w-full md:w-2/5 flex items-center justify-center">
-          <div className="relative aspect-square w-56 sm:w-64 md:w-72 flex items-center justify-center">
-            {isBase64 ? (
-              // Base64 Image
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={currentBanner.image}
-                alt={currentBanner.title || "Banner"}
-                className="w-full h-full object-contain drop-shadow-xl hover:scale-105 transition-transform duration-500"
-              />
-            ) : (
-              // Static / URL Image
-              <Image
-                src={currentBanner.image || "/banner-image.png"}
-                alt={currentBanner.title || "Banner"}
-                fill
-                priority
-                unoptimized
-                className="object-contain drop-shadow-xl hover:scale-105 transition-transform duration-500"
-              />
-            )}
-          </div>
-        </div>
+        {b.image ? (
+          // Banner images can be inline base64, so a plain <img> is used.
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={b.image}
+            alt=""
+            className="hidden sm:block relative w-[40%] max-w-[300px] max-h-[260px] object-contain drop-shadow-2xl"
+          />
+        ) : (
+          <svg aria-hidden="true" className="hidden sm:block relative shrink-0" width="190" height="190" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="0.9" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM11 18h2" />
+          </svg>
+        )}
       </div>
 
-      {/* Carousel Controls (If 2 or more banners) */}
-      {banners.length > 1 && (
-        <>
-          {/* Previous Button */}
-          <button
-            type="button"
-            onClick={prevSlide}
-            className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-zinc-800 border border-zinc-200 shadow-sm flex items-center justify-center text-base opacity-0 group-hover:opacity-100 transition-opacity z-20 cursor-pointer"
-            title="Previous banner"
-          >
-            <FiChevronLeft />
-          </button>
-
-          {/* Next Button */}
-          <button
-            type="button"
-            onClick={nextSlide}
-            className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-zinc-800 border border-zinc-200 shadow-sm flex items-center justify-center text-base opacity-0 group-hover:opacity-100 transition-opacity z-20 cursor-pointer"
-            title="Next banner"
-          >
-            <FiChevronRight />
-          </button>
-
-          {/* Slide Indicator Dots */}
-          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1.5 z-20">
-            {banners.map((_, idx) => (
-              <button
-                key={idx}
-                type="button"
-                onClick={() => setCurrent(idx)}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
-                  current === idx
-                    ? "w-7 bg-zinc-950"
-                    : "w-2 bg-zinc-300 hover:bg-zinc-400"
-                }`}
-                title={`Go to slide ${idx + 1}`}
-              />
-            ))}
-          </div>
-        </>
+      {slides.length > 1 && (
+        <div className="absolute bottom-4 left-7 sm:left-10 flex gap-1.5">
+          {slides.map((s: any, i: number) => (
+            <button
+              key={s.id ?? i}
+              type="button"
+              onClick={() => setCurrent(i)}
+              aria-label={`Show banner ${i + 1}`}
+              aria-current={current === i}
+              className="h-6 flex items-center"
+            >
+              <span className={`block h-1.5 rounded-full transition-all ${current === i ? "w-[18px] bg-flash" : "w-1.5 bg-white/40"}`} />
+            </button>
+          ))}
+        </div>
       )}
     </div>
   );

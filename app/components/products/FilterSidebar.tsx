@@ -3,22 +3,23 @@
 import React, { useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import queryString from "query-string";
-import { Categories } from "@/utils/Categories";
+import { categoryIcon } from "@/utils/categoryIcon";
 import { colors } from "@/utils/Colors";
 import { FiFilter, FiX, FiRotateCcw, FiCheck } from "react-icons/fi";
 import { AiFillStar } from "react-icons/ai";
 
 interface FilterSidebarProps {
   totalCount?: number;
-  categories?: { label: string }[];
+  categories?: { label: string; count?: number }[];
 }
 
 const FilterSidebar: React.FC<FilterSidebarProps> = ({ totalCount, categories }) => {
   const router = useRouter();
   const searchParams = useSearchParams();
 
+  // Categories come from the database (passed in by the page).
   const categoryList =
-    categories && categories.length > 0 ? categories : Categories;
+    categories && categories.length > 0 ? categories : [{ label: "All" }];
 
   // URL state
   const currentCategory = searchParams?.get("category") || "All";
@@ -118,17 +119,17 @@ const FilterSidebar: React.FC<FilterSidebarProps> = ({ totalCount, categories })
   );
 
   const filterContent = (
-    <div className="flex flex-col gap-6 text-sm text-zinc-700">
+    <div className="flex flex-col gap-6 text-sm text-ink-soft">
       {/* Header & Reset */}
-      <div className="flex items-center justify-between pb-3 border-b border-zinc-200">
-        <div className="flex items-center gap-2 font-bold text-zinc-950 text-base">
-          <FiFilter className="text-zinc-600" />
+      <div className="flex items-center justify-between pb-3 border-b border-surface-line">
+        <div className="flex items-center gap-2 font-bold text-ink text-base">
+          <FiFilter className="text-ink-soft" />
           <span>Filters</span>
         </div>
         {hasActiveFilters && (
           <button
             onClick={handleResetFilters}
-            className="flex items-center gap-1 text-xs font-semibold text-rose-600 hover:text-rose-700 transition"
+            className="flex items-center gap-1 text-xs font-semibold text-sale hover:text-sale transition"
           >
             <FiRotateCcw className="text-[10px]" />
             Reset All
@@ -138,13 +139,12 @@ const FilterSidebar: React.FC<FilterSidebarProps> = ({ totalCount, categories })
 
       {/* 1. Category Filter */}
       <div>
-        <h4 className="font-semibold text-xs uppercase tracking-wider text-zinc-400 mb-3">
+        <h4 className="font-semibold text-xs uppercase tracking-wider text-ink-muted mb-3">
           Categories
         </h4>
         <div className="flex flex-col gap-1.5">
           {categoryList.map((cat: any) => {
-            const staticMatch = Categories.find((c) => c.label === cat.label);
-            const Icon = staticMatch?.icon;
+            const Icon = categoryIcon(cat.label);
             const isSelected =
               currentCategory === cat.label ||
               (currentCategory === "All" && cat.label === "All");
@@ -155,14 +155,17 @@ const FilterSidebar: React.FC<FilterSidebarProps> = ({ totalCount, categories })
                 onClick={() => handleCategorySelect(cat.label)}
                 className={`flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium transition ${
                   isSelected
-                    ? "bg-zinc-900 text-white font-semibold shadow-xs"
-                    : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900"
+                    ? "bg-ink text-white font-semibold shadow-xs"
+                    : "text-ink-soft hover:bg-surface-field hover:text-ink"
                 }`}
               >
                 <div className="flex items-center gap-2.5">
-                  {Icon ? <Icon className="text-sm" /> : <span className="w-1.5 h-1.5 rounded-full bg-zinc-400"></span>}
+                  <Icon className="text-sm" />
                   <span>{cat.label}</span>
                 </div>
+                {!isSelected && typeof cat.count === "number" && (
+                  <span className="text-[11px] text-ink-muted">{cat.count}</span>
+                )}
                 {isSelected && <FiCheck className="text-xs" />}
               </button>
             );
@@ -171,9 +174,9 @@ const FilterSidebar: React.FC<FilterSidebarProps> = ({ totalCount, categories })
       </div>
 
       {/* 2. Price Range Filter */}
-      <div className="pt-2 border-t border-zinc-100">
-        <h4 className="font-semibold text-xs uppercase tracking-wider text-zinc-400 mb-3">
-          Price Range (KSh)
+      <div className="pt-2 border-t border-surface-line">
+        <h4 className="font-semibold text-xs uppercase tracking-wider text-ink-muted mb-3">
+          Price Range (KES)
         </h4>
 
         {/* Quick Price Range Presets in KES */}
@@ -182,41 +185,41 @@ const FilterSidebar: React.FC<FilterSidebarProps> = ({ totalCount, categories })
             onClick={() => updateFilters({ minPrice: null, maxPrice: 5000 })}
             className={`px-2 py-1.5 rounded-md border text-[11px] font-medium text-center transition ${
               !currentMinPrice && currentMaxPrice === "5000"
-                ? "bg-zinc-900 text-white border-zinc-900 font-bold"
-                : "border-zinc-200 hover:border-zinc-400 text-zinc-600 bg-white"
+                ? "bg-ink text-white border-ink font-bold"
+                : "border-surface-line hover:border-ink-muted text-ink-soft bg-white"
             }`}
           >
-            Under KSh 5,000
+            Under KES 5,000
           </button>
           <button
             onClick={() => updateFilters({ minPrice: 5000, maxPrice: 20000 })}
             className={`px-2 py-1.5 rounded-md border text-[11px] font-medium text-center transition ${
               currentMinPrice === "5000" && currentMaxPrice === "20000"
-                ? "bg-zinc-900 text-white border-zinc-900 font-bold"
-                : "border-zinc-200 hover:border-zinc-400 text-zinc-600 bg-white"
+                ? "bg-ink text-white border-ink font-bold"
+                : "border-surface-line hover:border-ink-muted text-ink-soft bg-white"
             }`}
           >
-            5K - 20K KSh
+            5K - 20K KES
           </button>
           <button
             onClick={() => updateFilters({ minPrice: 20000, maxPrice: 60000 })}
             className={`px-2 py-1.5 rounded-md border text-[11px] font-medium text-center transition ${
               currentMinPrice === "20000" && currentMaxPrice === "60000"
-                ? "bg-zinc-900 text-white border-zinc-900 font-bold"
-                : "border-zinc-200 hover:border-zinc-400 text-zinc-600 bg-white"
+                ? "bg-ink text-white border-ink font-bold"
+                : "border-surface-line hover:border-ink-muted text-ink-soft bg-white"
             }`}
           >
-            20K - 60K KSh
+            20K - 60K KES
           </button>
           <button
             onClick={() => updateFilters({ minPrice: 60000, maxPrice: null })}
             className={`px-2 py-1.5 rounded-md border text-[11px] font-medium text-center transition ${
               currentMinPrice === "60000" && !currentMaxPrice
-                ? "bg-zinc-900 text-white border-zinc-900 font-bold"
-                : "border-zinc-200 hover:border-zinc-400 text-zinc-600 bg-white"
+                ? "bg-ink text-white border-ink font-bold"
+                : "border-surface-line hover:border-ink-muted text-ink-soft bg-white"
             }`}
           >
-            KSh 60,000+
+            KES 60,000+
           </button>
         </div>
 
@@ -226,26 +229,26 @@ const FilterSidebar: React.FC<FilterSidebarProps> = ({ totalCount, categories })
             <input
               type="number"
               min="0"
-              placeholder="Min KSh"
+              placeholder="Min KES"
               value={minPriceInput}
               onChange={(e) => setMinPriceInput(e.target.value)}
-              className="w-full p-2 text-xs border border-zinc-200 rounded-md outline-none bg-zinc-50 focus:bg-white focus:border-zinc-900 transition font-mono"
+              className="w-full p-2 text-xs border border-surface-line rounded-md outline-none bg-surface-field focus:bg-white focus:border-ink transition font-mono"
             />
           </div>
-          <span className="text-zinc-400 text-xs">-</span>
+          <span className="text-ink-muted text-xs">-</span>
           <div className="relative flex-1">
             <input
               type="number"
               min="0"
-              placeholder="Max KSh"
+              placeholder="Max KES"
               value={maxPriceInput}
               onChange={(e) => setMaxPriceInput(e.target.value)}
-              className="w-full p-2 text-xs border border-zinc-200 rounded-md outline-none bg-zinc-50 focus:bg-white focus:border-zinc-900 transition font-mono"
+              className="w-full p-2 text-xs border border-surface-line rounded-md outline-none bg-surface-field focus:bg-white focus:border-ink transition font-mono"
             />
           </div>
           <button
             type="submit"
-            className="px-3 py-2 rounded-md bg-zinc-900 text-white text-xs font-bold hover:bg-zinc-800 transition"
+            className="px-3 py-2 rounded-md bg-ink text-white text-xs font-bold hover:bg-ink transition"
           >
             Go
           </button>
@@ -253,8 +256,8 @@ const FilterSidebar: React.FC<FilterSidebarProps> = ({ totalCount, categories })
       </div>
 
       {/* 3. Customer Rating */}
-      <div className="pt-2 border-t border-zinc-100">
-        <h4 className="font-semibold text-xs uppercase tracking-wider text-zinc-400 mb-3">
+      <div className="pt-2 border-t border-surface-line">
+        <h4 className="font-semibold text-xs uppercase tracking-wider text-ink-muted mb-3">
           Customer Rating
         </h4>
         <div className="flex flex-col gap-1.5">
@@ -266,20 +269,20 @@ const FilterSidebar: React.FC<FilterSidebarProps> = ({ totalCount, categories })
                 onClick={() => handleRatingSelect(stars)}
                 className={`flex items-center justify-between px-3 py-1.5 rounded-lg text-xs transition ${
                   isSelected
-                    ? "bg-zinc-900 text-white font-semibold"
-                    : "text-zinc-600 hover:bg-zinc-100"
+                    ? "bg-ink text-white font-semibold"
+                    : "text-ink-soft hover:bg-surface-field"
                 }`}
               >
                 <div className="flex items-center gap-1.5">
-                  <div className="flex text-amber-400 text-xs">
+                  <div className="flex text-flash text-xs">
                     {Array.from({ length: 5 }).map((_, i) => (
                       <AiFillStar
                         key={i}
-                        className={i < stars ? "text-amber-400" : "text-zinc-200"}
+                        className={i < stars ? "text-flash" : "text-surface-line"}
                       />
                     ))}
                   </div>
-                  <span className={isSelected ? "text-white" : "text-zinc-600"}>
+                  <span className={isSelected ? "text-white" : "text-ink-soft"}>
                     {stars}★ & up
                   </span>
                 </div>
@@ -291,13 +294,13 @@ const FilterSidebar: React.FC<FilterSidebarProps> = ({ totalCount, categories })
       </div>
 
       {/* 4. Color Swatches */}
-      <div className="pt-2 border-t border-zinc-100">
+      <div className="pt-2 border-t border-surface-line">
         <div className="flex items-center justify-between mb-3">
-          <h4 className="font-semibold text-xs uppercase tracking-wider text-zinc-400">
+          <h4 className="font-semibold text-xs uppercase tracking-wider text-ink-muted">
             Color
           </h4>
           {currentColor && (
-            <span className="text-[11px] font-semibold text-zinc-900 capitalize">
+            <span className="text-[11px] font-semibold text-ink capitalize">
               {currentColor}
             </span>
           )}
@@ -314,8 +317,8 @@ const FilterSidebar: React.FC<FilterSidebarProps> = ({ totalCount, categories })
                 onClick={() => handleColorSelect(c.color)}
                 className={`w-7 h-7 rounded-full flex items-center justify-center transition-all ${
                   isSelected
-                    ? "ring-2 ring-zinc-900 ring-offset-2 scale-110 shadow-xs"
-                    : "border border-zinc-200 hover:scale-105"
+                    ? "ring-2 ring-ink ring-offset-2 scale-110 shadow-xs"
+                    : "border border-surface-line hover:scale-105"
                 }`}
                 style={{ backgroundColor: c.colorCode }}
               >
@@ -324,7 +327,7 @@ const FilterSidebar: React.FC<FilterSidebarProps> = ({ totalCount, categories })
                     className={`text-xs ${
                       c.color.toLowerCase() === "white" ||
                       c.color.toLowerCase() === "silver"
-                        ? "text-zinc-900"
+                        ? "text-ink"
                         : "text-white"
                     }`}
                   />
@@ -336,16 +339,16 @@ const FilterSidebar: React.FC<FilterSidebarProps> = ({ totalCount, categories })
       </div>
 
       {/* 5. In-Stock Availability */}
-      <div className="pt-2 border-t border-zinc-100">
+      <div className="pt-2 border-t border-surface-line">
         <label className="flex items-center justify-between cursor-pointer group py-1">
-          <span className="text-xs font-semibold text-zinc-800 group-hover:text-zinc-950">
+          <span className="text-xs font-semibold text-ink group-hover:text-ink">
             In Stock Only
           </span>
           <input
             type="checkbox"
             checked={currentInStock}
             onChange={handleToggleStock}
-            className="w-4 h-4 rounded text-zinc-900 border-zinc-300 focus:ring-zinc-900 cursor-pointer accent-zinc-900"
+            className="w-4 h-4 rounded text-ink border-surface-border focus:ring-ink cursor-pointer accent-ink"
           />
         </label>
       </div>
@@ -355,25 +358,25 @@ const FilterSidebar: React.FC<FilterSidebarProps> = ({ totalCount, categories })
   return (
     <>
       {/* Mobile Trigger Button (Visible on screens < lg) */}
-      <div className="lg:hidden flex items-center justify-between w-full mb-4 bg-white p-3 rounded-xl border border-zinc-200 shadow-xs">
+      <div className="lg:hidden flex items-center justify-between w-full mb-4 bg-white p-3 rounded-xl border border-surface-line shadow-xs">
         <button
           onClick={() => setMobileDrawerOpen(true)}
-          className="flex items-center gap-2 text-xs font-bold text-zinc-900 px-3 py-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 transition"
+          className="flex items-center gap-2 text-xs font-bold text-ink px-3 py-1.5 rounded-lg bg-surface-field hover:bg-surface-line transition"
         >
-          <FiFilter className="text-sm text-zinc-700" />
+          <FiFilter className="text-sm text-ink-soft" />
           <span>Filters & Sort</span>
           {hasActiveFilters && (
-            <span className="w-2 h-2 rounded-full bg-indigo-600 animate-pulse"></span>
+            <span className="w-2 h-2 rounded-full bg-brand animate-pulse"></span>
           )}
         </button>
 
         {/* Sort selector on mobile */}
         <div className="flex items-center gap-1.5 text-xs">
-          <span className="text-zinc-400 font-medium">Sort:</span>
+          <span className="text-ink-muted font-medium">Sort:</span>
           <select
             value={currentSort}
             onChange={(e) => updateFilters({ sort: e.target.value || null })}
-            className="bg-transparent font-semibold text-zinc-800 outline-none cursor-pointer"
+            className="bg-transparent font-semibold text-ink outline-none cursor-pointer"
           >
             <option value="">Featured</option>
             <option value="price-asc">Price: Low to High</option>
@@ -391,21 +394,21 @@ const FilterSidebar: React.FC<FilterSidebarProps> = ({ totalCount, categories })
           />
           <div className="relative w-4/5 max-w-sm bg-white h-full shadow-2xl p-6 overflow-y-auto z-10 flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between pb-4 border-b border-zinc-100 mb-4">
-                <h3 className="font-bold text-base text-zinc-900">Filters</h3>
+              <div className="flex items-center justify-between pb-4 border-b border-surface-line mb-4">
+                <h3 className="font-bold text-base text-ink">Filters</h3>
                 <button
                   onClick={() => setMobileDrawerOpen(false)}
-                  className="p-1 rounded-full text-zinc-500 hover:bg-zinc-100"
+                  className="p-1 rounded-full text-ink-muted hover:bg-surface-field"
                 >
                   <FiX className="text-lg" />
                 </button>
               </div>
               {filterContent}
             </div>
-            <div className="pt-6 border-t border-zinc-100 mt-6">
+            <div className="pt-6 border-t border-surface-line mt-6">
               <button
                 onClick={() => setMobileDrawerOpen(false)}
-                className="w-full py-2.5 rounded-xl bg-zinc-950 text-white text-xs font-bold shadow-sm hover:bg-zinc-800"
+                className="w-full py-2.5 rounded-xl bg-ink text-white text-xs font-bold shadow-sm hover:bg-ink"
               >
                 Apply Filters
               </button>
@@ -416,7 +419,7 @@ const FilterSidebar: React.FC<FilterSidebarProps> = ({ totalCount, categories })
 
       {/* Desktop Left Sidebar (Visible on screens >= lg) */}
       <aside className="hidden lg:block w-64 shrink-0">
-        <div className="sticky top-24 bg-white p-5 rounded-2xl border border-zinc-200/80 shadow-xs">
+        <div className="sticky top-24 bg-white p-5 rounded-2xl border border-surface-line shadow-xs">
           {filterContent}
         </div>
       </aside>

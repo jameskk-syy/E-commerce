@@ -1,6 +1,8 @@
 "use client";
 
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import AddProductDialog from "../components/admin/AddProductDialog";
 import Link from "next/link";
 import { formatPrice } from "@/utils/formatPrice";
 import { formatNumber } from "@/utils/formatNumber";
@@ -30,6 +32,9 @@ const Summary: React.FC<SummaryProps> = ({
   products = [],
   users = [],
 }) => {
+  const router = useRouter();
+  const [addOpen, setAddOpen] = useState(false);
+
   const stats = useMemo(() => {
     const totalSales = orders.reduce((acc, order) => {
       if (order.status === "complete") {
@@ -82,9 +87,9 @@ const Summary: React.FC<SummaryProps> = ({
       value: formatPrice(stats.totalSales),
       subtext: "Confirmed via M-Pesa & Card",
       badge: "+Live",
-      badgeColor: "bg-emerald-500/10 text-emerald-600 border-emerald-200",
+      badgeColor: "bg-brand/10 text-brand border-brand-200",
       icon: MdPayments,
-      iconBg: "bg-emerald-50 text-emerald-600 border-emerald-100",
+      iconBg: "bg-brand-50 text-brand border-brand-100",
     },
     {
       label: "Paid Orders",
@@ -106,7 +111,7 @@ const Summary: React.FC<SummaryProps> = ({
       badgeColor:
         stats.needsDeliveryCount > 0
           ? "bg-amber-500/10 text-amber-700 border-amber-200"
-          : "bg-zinc-100 text-zinc-600 border-zinc-200",
+          : "bg-surface-field text-ink-soft border-surface-line",
       icon: MdDeliveryDining,
       iconBg: "bg-amber-50 text-amber-600 border-amber-100",
     },
@@ -115,9 +120,9 @@ const Summary: React.FC<SummaryProps> = ({
       value: `${stats.totalWarehouseUnits.toLocaleString()} units`,
       subtext: `Across ${stats.totalProducts} catalog products`,
       badge: "In Stock",
-      badgeColor: "bg-indigo-500/10 text-indigo-600 border-indigo-200",
+      badgeColor: "bg-brand/10 text-brand border-brand-200",
       icon: FiLayers,
-      iconBg: "bg-indigo-50 text-indigo-600 border-indigo-100",
+      iconBg: "bg-brand-50 text-brand border-brand-100",
     },
     {
       label: "Inventory Alerts",
@@ -129,108 +134,111 @@ const Summary: React.FC<SummaryProps> = ({
           : "Optimal",
       badgeColor:
         stats.lowStockCount + stats.outOfStockCount > 0
-          ? "bg-rose-500/10 text-rose-700 border-rose-200"
-          : "bg-emerald-500/10 text-emerald-700 border-emerald-200",
+          ? "bg-sale/10 text-sale-text border-[#F3CDB4]"
+          : "bg-brand/10 text-brand-800 border-brand-200",
       icon: FiAlertTriangle,
       iconBg:
         stats.lowStockCount + stats.outOfStockCount > 0
-          ? "bg-rose-50 text-rose-600 border-rose-100"
-          : "bg-zinc-50 text-zinc-500 border-zinc-100",
+          ? "bg-sale-100 text-sale border-sale-100"
+          : "bg-surface text-ink-muted border-surface-field",
     },
     {
       label: "Active Customers",
       value: formatNumber(stats.totalUsers),
       subtext: "Registered shoppers & buyers",
       badge: "Accounts",
-      badgeColor: "bg-purple-500/10 text-purple-600 border-purple-200",
+      badgeColor: "bg-brand/10 text-brand border-brand-200",
       icon: FiUsers,
-      iconBg: "bg-purple-50 text-purple-600 border-purple-100",
+      iconBg: "bg-brand-50 text-brand border-brand-100",
     },
   ];
 
   return (
-    <div className="w-full flex flex-col gap-6">
+    <div className="w-full flex flex-col gap-4 sm:gap-6">
       {/* Clean Dashboard Header & Actions */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-zinc-200/80">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 pb-3 sm:pb-2 border-b border-surface-line/80">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-zinc-950">
+            <h1 className="text-xl sm:text-3xl font-extrabold tracking-tight text-ink">
               Dashboard & Analytics
             </h1>
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span className="w-2 h-2 rounded-full bg-brand animate-pulse"></span>
           </div>
-          <p className="text-xs sm:text-sm text-zinc-500 mt-1 font-medium">
+          <p className="hidden sm:block text-xs sm:text-sm text-ink-muted mt-1 font-medium">
             Real-time storefront performance, warehouse inventory levels, and Kopo Kopo payments.
           </p>
         </div>
 
         {/* Quick Action Buttons */}
-        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-          <Link
-            href="/admin/add-product"
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-white text-xs font-bold transition shadow-2xs"
+        <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 shrink-0">
+          <button
+            type="button"
+            onClick={() => setAddOpen(true)}
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-brand hover:bg-brand-800 text-white text-xs font-bold transition shadow-2xs"
           >
             <FiPlus className="text-sm" />
             <span>Add Product</span>
-          </Link>
+          </button>
 
           <Link
             href="/admin/manage-orders"
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white hover:bg-zinc-50 text-zinc-800 text-xs font-bold border border-zinc-200 transition shadow-2xs"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white hover:bg-surface text-ink text-xs font-bold border border-surface-line transition shadow-2xs"
           >
-            <FiTruck className="text-sm text-zinc-500" />
+            <FiTruck className="text-sm text-ink-muted" />
             <span>Orders ({stats.needsDeliveryCount})</span>
           </Link>
 
           <Link
             href="/admin/manage-banners"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-zinc-50 text-zinc-700 text-xs font-bold border border-zinc-200 transition shadow-2xs"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-surface text-ink-soft text-xs font-bold border border-surface-line transition shadow-2xs"
           >
             <span>Banners</span>
-            <FiArrowUpRight className="text-xs text-zinc-400" />
+            <FiArrowUpRight className="text-xs text-ink-muted" />
           </Link>
         </div>
       </div>
 
       {/* 6 Large High-Visibility Metric Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-2.5 sm:gap-4">
         {cards.map((card, idx) => {
           const Icon = card.icon;
           return (
             <div
               key={idx}
-              className="bg-white rounded-3xl border border-zinc-200/80 p-5 shadow-2xs hover:shadow-md hover:border-zinc-300 transition-all flex flex-col justify-between"
+              className="bg-white rounded-2xl sm:rounded-2xl border border-surface-line/80 p-3 sm:p-5 shadow-2xs hover:shadow-md hover:border-surface-strong transition-all flex flex-col justify-between min-w-0"
             >
               <div>
-                <div className="flex items-center justify-between mb-3">
+                <div className="flex items-center justify-between gap-1 mb-2 sm:mb-3">
                   <div
-                    className={`w-9 h-9 rounded-xl border flex items-center justify-center text-lg ${card.iconBg}`}
+                    className={`w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl border flex items-center justify-center text-sm sm:text-lg ${card.iconBg}`}
                   >
                     <Icon />
                   </div>
                   <span
-                    className={`px-2 py-0.5 rounded-md text-[10px] font-bold border ${card.badgeColor}`}
+                    className={`px-1.5 sm:px-2 py-0.5 rounded-md text-[9px] sm:text-[10px] font-bold border truncate ${card.badgeColor}`}
                   >
                     {card.badge}
                   </span>
                 </div>
 
-                <span className="text-[11px] font-bold text-zinc-400 uppercase tracking-wider block mb-1">
+                <span className="text-[10px] sm:text-[11px] font-bold text-ink-muted uppercase tracking-wider block mb-1 truncate">
                   {card.label}
                 </span>
 
-                <div className="text-xl sm:text-2xl font-black text-zinc-950 font-sans tracking-tight">
+                <div className="text-lg sm:text-2xl font-extrabold text-ink font-sans tracking-tight truncate">
                   {card.value}
                 </div>
               </div>
 
-              <p className="text-[11px] text-zinc-500 font-medium mt-3 pt-3 border-t border-zinc-100 truncate">
+              <p className="hidden sm:block text-[11px] text-ink-muted font-medium mt-3 pt-3 border-t border-surface-field truncate">
                 {card.subtext}
               </p>
             </div>
           );
         })}
       </div>
+
+      <AddProductDialog open={addOpen} onClose={() => setAddOpen(false)} onCreated={() => router.refresh()} />
     </div>
   );
 };

@@ -30,7 +30,7 @@ const ProductGridHeader: React.FC<ProductGridHeaderProps> = ({ totalCount }) => 
     delete currentQuery[key];
 
     const url = queryString.stringifyUrl(
-      { url: "/", query: currentQuery },
+      { url: "/", query: { ...currentQuery, page: undefined } },
       { skipNull: true }
     );
 
@@ -46,7 +46,7 @@ const ProductGridHeader: React.FC<ProductGridHeaderProps> = ({ totalCount }) => 
     delete currentQuery.maxPrice;
 
     const url = queryString.stringifyUrl(
-      { url: "/", query: currentQuery },
+      { url: "/", query: { ...currentQuery, page: undefined } },
       { skipNull: true }
     );
 
@@ -65,7 +65,7 @@ const ProductGridHeader: React.FC<ProductGridHeaderProps> = ({ totalCount }) => 
     }
 
     const url = queryString.stringifyUrl(
-      { url: "/", query: currentQuery },
+      { url: "/", query: { ...currentQuery, page: undefined } },
       { skipNull: true }
     );
 
@@ -83,24 +83,24 @@ const ProductGridHeader: React.FC<ProductGridHeaderProps> = ({ totalCount }) => 
   );
 
   return (
-    <div className="w-full flex flex-col gap-3 pb-5 border-b border-zinc-200/80 mb-6">
+    <div className="w-full flex flex-col gap-3 pb-5 border-b border-surface-line mb-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-lg md:text-xl font-bold tracking-tight text-zinc-950">
+          <h2 className="text-lg md:text-xl font-bold tracking-tight text-ink">
             {category && category !== "All" ? `${category}s` : "All Products"}
           </h2>
-          <p className="text-xs text-zinc-500 font-medium">
+          <p className="text-xs text-ink-muted font-medium">
             Showing {totalCount} {totalCount === 1 ? "device" : "devices"}
           </p>
         </div>
 
         {/* Desktop Sort Dropdown */}
         <div className="hidden lg:flex items-center gap-2">
-          <label className="text-xs font-medium text-zinc-500">Sort by:</label>
+          <label className="text-xs font-medium text-ink-muted">Sort by:</label>
           <select
             value={sort}
             onChange={(e) => handleSortChange(e.target.value)}
-            className="text-xs font-semibold text-zinc-800 bg-white border border-zinc-200 rounded-lg px-3 py-1.5 outline-none hover:border-zinc-300 focus:border-zinc-900 transition cursor-pointer"
+            className="text-xs font-semibold text-ink bg-white border border-surface-line rounded-lg px-3 py-1.5 outline-none hover:border-surface-border focus:border-ink transition cursor-pointer"
           >
             <option value="">Featured</option>
             <option value="price-asc">Price: Low to High</option>
@@ -112,14 +112,14 @@ const ProductGridHeader: React.FC<ProductGridHeaderProps> = ({ totalCount }) => 
       {/* Active Filter Badges */}
       {hasAnyFilter && (
         <div className="flex flex-wrap items-center gap-2 pt-1">
-          <span className="text-[11px] font-medium text-zinc-400">Active:</span>
+          <span className="text-[11px] font-medium text-ink-muted">Active:</span>
 
           {category && category !== "All" && (
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-100 text-zinc-800 text-xs font-medium border border-zinc-200">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-field text-ink text-xs font-medium border border-surface-line">
               Category: {category}
               <button
                 onClick={() => removeFilter("category")}
-                className="hover:text-rose-600 transition"
+                className="hover:text-sale transition"
               >
                 <FiX className="text-xs" />
               </button>
@@ -127,11 +127,11 @@ const ProductGridHeader: React.FC<ProductGridHeaderProps> = ({ totalCount }) => 
           )}
 
           {(minPrice || maxPrice) && (
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-100 text-zinc-800 text-xs font-medium border border-zinc-200">
-              Price: {minPrice ? `KSh ${Number(minPrice).toLocaleString()}` : "KSh 0"} - {maxPrice ? `KSh ${Number(maxPrice).toLocaleString()}` : "Any"}
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-field text-ink text-xs font-medium border border-surface-line">
+              Price: {minPrice ? `KES ${Number(minPrice).toLocaleString()}` : "KES 0"} - {maxPrice ? `KES ${Number(maxPrice).toLocaleString()}` : "Any"}
               <button
                 onClick={removePriceFilter}
-                className="hover:text-rose-600 transition"
+                className="hover:text-sale transition"
               >
                 <FiX className="text-xs" />
               </button>
@@ -139,11 +139,11 @@ const ProductGridHeader: React.FC<ProductGridHeaderProps> = ({ totalCount }) => 
           )}
 
           {rating && (
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-100 text-zinc-800 text-xs font-medium border border-zinc-200">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-field text-ink text-xs font-medium border border-surface-line">
               Rating: {rating}★ & above
               <button
                 onClick={() => removeFilter("rating")}
-                className="hover:text-rose-600 transition"
+                className="hover:text-sale transition"
               >
                 <FiX className="text-xs" />
               </button>
@@ -151,11 +151,11 @@ const ProductGridHeader: React.FC<ProductGridHeaderProps> = ({ totalCount }) => 
           )}
 
           {color && (
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-100 text-zinc-800 text-xs font-medium border border-zinc-200 capitalize">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-field text-ink text-xs font-medium border border-surface-line capitalize">
               Color: {color}
               <button
                 onClick={() => removeFilter("color")}
-                className="hover:text-rose-600 transition"
+                className="hover:text-sale transition"
               >
                 <FiX className="text-xs" />
               </button>
@@ -163,11 +163,11 @@ const ProductGridHeader: React.FC<ProductGridHeaderProps> = ({ totalCount }) => 
           )}
 
           {inStock && (
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-medium border border-emerald-200">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-50 text-brand text-xs font-medium border border-brand-200">
               In Stock Only
               <button
                 onClick={() => removeFilter("inStock")}
-                className="hover:text-rose-600 transition"
+                className="hover:text-sale transition"
               >
                 <FiX className="text-xs" />
               </button>
@@ -175,11 +175,11 @@ const ProductGridHeader: React.FC<ProductGridHeaderProps> = ({ totalCount }) => 
           )}
 
           {searchTerm && (
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-800 text-xs font-medium border border-indigo-200">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-50 text-brand-800 text-xs font-medium border border-brand-200">
               Search: &ldquo;{searchTerm}&rdquo;
               <button
                 onClick={() => removeFilter("searchTerm")}
-                className="hover:text-rose-600 transition"
+                className="hover:text-sale transition"
               >
                 <FiX className="text-xs" />
               </button>
@@ -188,7 +188,7 @@ const ProductGridHeader: React.FC<ProductGridHeaderProps> = ({ totalCount }) => 
 
           <button
             onClick={() => router.push("/")}
-            className="text-xs text-rose-600 hover:text-rose-700 font-semibold flex items-center gap-1 ml-1"
+            className="text-xs text-sale hover:text-sale font-semibold flex items-center gap-1 ml-1"
           >
             <FiRotateCcw className="text-[10px]" />
             Clear All

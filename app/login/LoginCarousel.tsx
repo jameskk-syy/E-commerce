@@ -9,7 +9,7 @@ const slides = [
     title: "Next-Generation Devices & Accessories",
     desc: "Discover hand-picked electronics, mechanical keyboards, and audio peripherals with official warranty.",
     image: "https://firebasestorage.googleapis.com/v0/b/ecommerce-shop-cc542.appspot.com/o/products%2F1688622161445-iphone14-white.png?alt=media&token=fe2065e5-fdfe-4a6f-baa6-380b5fad90b8",
-    badge: "Official TechHub Store",
+    badge: "Official Brooklyn Hub Store",
   },
   {
     tag: "Instant Mobile Checkout",
@@ -39,22 +39,22 @@ const LoginCarousel = () => {
   }, []);
 
   return (
-    <div className="relative w-full h-full bg-gradient-to-br from-zinc-950 via-zinc-900 to-indigo-950 text-white p-10 md:p-14 flex flex-col justify-between overflow-hidden">
+    <div className="relative w-full h-full bg-gradient-to-br from-ink via-ink to-indigo-950 text-white p-10 md:p-14 flex flex-col justify-between overflow-hidden">
       {/* Decorative ambient glow */}
-      <div className="absolute top-1/4 left-1/4 w-80 h-80 bg-indigo-600/20 rounded-full blur-3xl pointer-events-none"></div>
-      <div className="absolute bottom-10 right-10 w-60 h-60 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none"></div>
+      <div className="absolute top-1/4 left-1/4 w-80 h-80 bg-brand/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div className="absolute bottom-10 right-10 w-60 h-60 bg-brand-600/10 rounded-full blur-2xl pointer-events-none"></div>
 
       {/* Top Branding */}
       <div className="relative z-10 flex items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-xl bg-white text-zinc-950 flex items-center justify-center font-extrabold text-sm tracking-tighter">
+          <div className="w-8 h-8 rounded-xl bg-white text-ink flex items-center justify-center font-extrabold text-sm tracking-tighter">
             TH
           </div>
           <span className="font-extrabold text-base tracking-tight text-white">
-            tech<span className="text-indigo-400">hub</span>
+            tech<span className="text-brand-200">hub</span>
           </span>
         </div>
-        <span className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-white/10 text-zinc-300 border border-white/10">
+        <span className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-white/10 text-ink-mist border border-white/10">
           Kenya • Nairobi
         </span>
       </div>
@@ -72,13 +72,13 @@ const LoginCarousel = () => {
         </div>
 
         <div className="max-w-md space-y-3">
-          <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-indigo-400 bg-indigo-950/80 px-3 py-1 rounded-full border border-indigo-500/30">
+          <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-brand-200 bg-indigo-950/80 px-3 py-1 rounded-full border border-brand-500/30">
             {slides[current].tag}
           </span>
           <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white leading-snug">
             {slides[current].title}
           </h2>
-          <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed font-light">
+          <p className="text-xs sm:text-sm text-ink-muted leading-relaxed font-light">
             {slides[current].desc}
           </p>
         </div>
@@ -92,13 +92,13 @@ const LoginCarousel = () => {
               key={idx}
               onClick={() => setCurrent(idx)}
               className={`h-1.5 rounded-full transition-all duration-300 ${
-                current === idx ? "w-8 bg-indigo-400" : "w-2 bg-white/30 hover:bg-white/50"
+                current === idx ? "w-8 bg-brand-200" : "w-2 bg-white/30 hover:bg-white/50"
               }`}
               title={`Slide ${idx + 1}`}
             />
           ))}
         </div>
-        <span className="text-[11px] text-zinc-400 font-mono">
+        <span className="text-[11px] text-ink-muted font-mono">
           {slides[current].badge}
         </span>
       </div>

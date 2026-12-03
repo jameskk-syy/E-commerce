@@ -49,7 +49,7 @@ const AdminNav = () => {
   ];
 
   return (
-    <div className="w-full bg-white border-b border-zinc-200/80 shadow-2xs">
+    <div className="w-full bg-white border-b border-surface-line/80 shadow-2xs">
       <Container>
         <div className="flex items-center justify-start md:justify-center gap-2 sm:gap-4 overflow-x-auto py-2.5">
           {navItems.map((item) => {
@@ -71,8 +71,8 @@ const AdminNav = () => {
                   shrink-0
                   ${
                     item.selected
-                      ? "bg-zinc-950 text-white shadow-xs"
-                      : "text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100"
+                      ? "bg-ink text-white shadow-xs"
+                      : "text-ink-soft hover:text-ink hover:bg-surface-field"
                   }
                 `}
               >

@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
+import BottomNav from "../nav/BottomNav";
 
 interface ChromeContextType {
   setHideChrome: (val: boolean) => void;
@@ -51,6 +52,8 @@ export default function AppChrome({ navbar, footer, children }: AppChromeProps) 
     : false;
 
   const shouldHideChrome = isAuthRoute || pageHidesChrome;
+  // Pages with their own pinned bottom bar skip the tab bar.
+  const showTabs = !["/cart", "/checkout", "/flash-sales", "/productDetails"].some((r) => pathname?.startsWith(r));
 
   return (
     <ChromeContext.Provider value={{ setHideChrome: setPageHidesChrome }}>
@@ -59,10 +62,11 @@ export default function AppChrome({ navbar, footer, children }: AppChromeProps) 
           {children}
         </main>
       ) : (
-        <div className="flex flex-col min-h-screen">
+        <div className={`flex flex-col min-h-screen ${showTabs ? "pb-14 lg:pb-0" : ""}`}>
           {navbar}
           <main className="flex-grow">{children}</main>
           {footer}
+          {showTabs && <BottomNav />}
         </div>
       )}
     </ChromeContext.Provider>

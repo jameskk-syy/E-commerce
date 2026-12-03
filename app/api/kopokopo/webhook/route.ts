@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import prisma from "@/libs/prismadb";
-import { verifyKopoKopoSignature } from "@/libs/kopokopo";
+import { getKopoKopoWebhookKey, verifyKopoKopoSignature } from "@/libs/kopokopo";
+import { completeOrder } from "@/libs/completeOrder";
 
 export async function POST(request: Request) {
   try {
@@ -9,9 +10,8 @@ export async function POST(request: Request) {
       request.headers.get("x-kopokopo-signature") ||
       request.headers.get("X-KopoKopo-Signature");
 
-    // 1. Verify webhook signature
-    // If webhook secret is set in .env, enforce validation
-    if (process.env.KOPOKOPO_WEBHOOK_SECRET) {
+    // 1. Verify webhook signature (signed with the Kopo Kopo API key)
+    if (getKopoKopoWebhookKey()) {
       const isValid = verifyKopoKopoSignature(rawBody, signature);
       if (!isValid) {
         console.warn("Invalid Kopo Kopo webhook signature. Payload:", rawBody);
@@ -57,15 +57,16 @@ export async function POST(request: Request) {
 
       if (orderId) {
         if (paymentStatus === "Success") {
-          await prisma.order.update({
-            where: { id: orderId },
-            data: {
-              status: "complete",
-              mpesaReceipt: mpesaReceipt || null,
-              deliveryStatus: "pending",
-            },
+          // Marks the order paid and deducts stock (once, even if Kopo Kopo retries).
+          const completed = await completeOrder(orderId, {
+            mpesaReceipt: mpesaReceipt || null,
+            deliveryStatus: "pending",
           });
-          console.log(`[Order ${orderId}] marked as complete.`);
+          console.log(
+            completed
+              ? `[Order ${orderId}] marked as complete; stock updated.`
+              : `[Order ${orderId}] already complete or not found; nothing changed.`
+          );
         } else {
           await prisma.order.update({
             where: { id: orderId },
@@ -111,13 +112,9 @@ export async function POST(request: Request) {
         });
 
         if (matchingOrder) {
-          await prisma.order.update({
-            where: { id: matchingOrder.id },
-            data: {
-              status: "complete",
-              mpesaReceipt: mpesaReceipt,
-              paymentMethod: "buy_goods",
-            },
+          await completeOrder(matchingOrder.id, {
+            mpesaReceipt: mpesaReceipt,
+            paymentMethod: "buy_goods",
           });
           console.log(`Matched and completed order ${matchingOrder.id} from Buy Goods till payment.`);
         }
@@ -150,13 +147,9 @@ export async function POST(request: Request) {
         });
 
         if (matchingOrder) {
-          await prisma.order.update({
-            where: { id: matchingOrder.id },
-            data: {
-              status: "complete",
-              mpesaReceipt: reference,
-              paymentMethod: "paybill",
-            },
+          await completeOrder(matchingOrder.id, {
+            mpesaReceipt: reference,
+            paymentMethod: "paybill",
           });
         }
       }

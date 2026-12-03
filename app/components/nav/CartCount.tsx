@@ -1,27 +1,32 @@
 "use client";
 
+import Link from "next/link";
 import { useCart } from "@/hooks/useCart";
-import { useRouter } from "next/navigation";
-import { FiShoppingBag } from "react-icons/fi";
 
+/** Cart link with item count badge, as in the design header. */
 const CartCount = () => {
   const { cartTotalQty } = useCart();
-  const router = useRouter();
 
   return (
-    <button
-      type="button"
-      onClick={() => router.push("/cart")}
-      className="relative p-2 rounded-full hover:bg-zinc-100 text-zinc-700 hover:text-zinc-950 transition flex items-center justify-center cursor-pointer outline-none"
-      title="View Shopping Cart"
+    <Link
+      href="/cart"
+      aria-label={`Cart, ${cartTotalQty} items`}
+      className="flex items-center gap-2 min-h-[40px] px-2 rounded-xl text-sm font-semibold text-ink hover:bg-surface-field"
     >
-      <FiShoppingBag className="text-xl" />
-      {cartTotalQty > 0 && (
-        <span className="absolute -top-1 -right-1 bg-zinc-950 text-white text-[10px] font-bold h-5 min-w-[20px] px-1 rounded-full flex items-center justify-center border-2 border-white shadow-xs">
-          {cartTotalQty}
-        </span>
-      )}
-    </button>
+      <span className="relative flex">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2" />
+          <circle cx="10" cy="20.5" r="1.3" />
+          <circle cx="17" cy="20.5" r="1.3" />
+        </svg>
+        {cartTotalQty > 0 && (
+          <span className="absolute -top-[7px] -right-[9px] min-w-[18px] h-[18px] px-[5px] rounded-full bg-sale text-white text-[11px] font-bold flex items-center justify-center">
+            {cartTotalQty}
+          </span>
+        )}
+      </span>
+      <span className="hidden sm:inline">Cart</span>
+    </Link>
   );
 };
 

@@ -62,22 +62,22 @@ const UserMenu: React.FC<UserMenuProps> = ({ currentUser }) => {
           flex items-center gap-2 p-1.5 sm:px-2.5 sm:py-1.5 rounded-full border transition-all cursor-pointer outline-none select-none
           ${
             isOpen
-              ? "border-zinc-900 bg-zinc-100"
-              : "border-zinc-200 bg-white hover:border-zinc-300 hover:bg-zinc-50"
+              ? "border-ink bg-surface-field"
+              : "border-surface-line bg-white hover:border-surface-border hover:bg-surface-field"
           }
         `}
       >
-        <div className="w-7 h-7 rounded-full bg-zinc-900 text-white flex items-center justify-center text-xs font-bold shrink-0">
+        <div className="w-7 h-7 rounded-full bg-ink text-white flex items-center justify-center text-xs font-bold shrink-0">
           {initials ? initials : <FiUser className="text-xs" />}
         </div>
 
-        <span className="hidden sm:inline text-xs font-bold text-zinc-800 max-w-[90px] truncate">
+        <span className="hidden sm:inline text-xs font-bold text-ink max-w-[90px] truncate">
           {currentUser?.name ? currentUser.name.split(" ")[0] : "Account"}
         </span>
 
         <FiChevronDown
-          className={`text-xs text-zinc-400 transition-transform duration-200 ${
-            isOpen ? "rotate-180 text-zinc-800" : ""
+          className={`text-xs text-ink-muted transition-transform duration-200 ${
+            isOpen ? "rotate-180 text-ink" : ""
           }`}
         />
       </button>
@@ -86,21 +86,21 @@ const UserMenu: React.FC<UserMenuProps> = ({ currentUser }) => {
       {isOpen && (
         <div
           className="
-            absolute right-0 top-11 w-60 bg-white/95 backdrop-blur-xl rounded-2xl border border-zinc-200/80 shadow-xl py-2 z-50 text-xs animate-in fade-in slide-in-from-top-2 duration-150
+            absolute right-0 top-11 w-60 bg-white/95 backdrop-blur-xl rounded-2xl border border-surface-line shadow-xl py-2 z-50 text-xs animate-in fade-in slide-in-from-top-2 duration-150
           "
         >
           {currentUser ? (
             <>
               {/* User Header */}
-              <div className="px-4 py-2.5 border-b border-zinc-100 mb-1">
-                <span className="font-bold text-zinc-900 block truncate">
+              <div className="px-4 py-2.5 border-b border-surface-line mb-1">
+                <span className="font-bold text-ink block truncate">
                   {currentUser.name || "Customer"}
                 </span>
-                <span className="text-[11px] text-zinc-400 block truncate">
+                <span className="text-[11px] text-ink-muted block truncate">
                   {currentUser.email}
                 </span>
                 {currentUser.role === "ADMIN" && (
-                  <span className="inline-block mt-1 px-2 py-0.5 rounded text-[10px] font-extrabold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                  <span className="inline-block mt-1 px-2 py-0.5 rounded text-[10px] font-extrabold bg-brand-50 text-brand border border-brand-200">
                     Administrator
                   </span>
                 )}
@@ -111,7 +111,7 @@ const UserMenu: React.FC<UserMenuProps> = ({ currentUser }) => {
                 <Link
                   href="/admin"
                   onClick={() => setIsOpen(false)}
-                  className="flex items-center gap-2.5 px-4 py-2 text-indigo-600 hover:bg-indigo-50 font-bold transition"
+                  className="flex items-center gap-2.5 px-4 py-2 text-brand hover:bg-brand-50 font-bold transition"
                 >
                   <FiShield className="text-sm" />
                   <span>Admin Dashboard</span>
@@ -122,14 +122,14 @@ const UserMenu: React.FC<UserMenuProps> = ({ currentUser }) => {
               <Link
                 href="/orders"
                 onClick={() => setIsOpen(false)}
-                className="flex items-center gap-2.5 px-4 py-2 text-zinc-700 hover:bg-zinc-50 font-semibold transition"
+                className="flex items-center gap-2.5 px-4 py-2 text-ink-soft hover:bg-surface-field font-semibold transition"
               >
-                <FiPackage className="text-sm text-zinc-400" />
+                <FiPackage className="text-sm text-ink-muted" />
                 <span>My Orders</span>
               </Link>
 
               {/* Divider */}
-              <div className="my-1.5 border-t border-zinc-100"></div>
+              <div className="my-1.5 border-t border-surface-line"></div>
 
               {/* Sign Out */}
               <button
@@ -138,7 +138,7 @@ const UserMenu: React.FC<UserMenuProps> = ({ currentUser }) => {
                   setIsOpen(false);
                   signOut({ callbackUrl: "/" });
                 }}
-                className="w-full flex items-center gap-2.5 px-4 py-2 text-rose-600 hover:bg-rose-50 font-semibold transition text-left cursor-pointer"
+                className="w-full flex items-center gap-2.5 px-4 py-2 text-sale hover:bg-sale-100 font-semibold transition text-left cursor-pointer"
               >
                 <FiLogOut className="text-sm" />
                 <span>Sign Out</span>
@@ -146,9 +146,9 @@ const UserMenu: React.FC<UserMenuProps> = ({ currentUser }) => {
             </>
           ) : (
             <>
-              <div className="px-4 py-2 border-b border-zinc-100 mb-1">
-                <span className="font-bold text-zinc-900 block">Welcome to TechHub</span>
-                <span className="text-[11px] text-zinc-400 block">
+              <div className="px-4 py-2 border-b border-surface-line mb-1">
+                <span className="font-bold text-ink block">Welcome to Brooklyn Hub</span>
+                <span className="text-[11px] text-ink-muted block">
                   Sign in to track orders & save items
                 </span>
               </div>
@@ -156,18 +156,18 @@ const UserMenu: React.FC<UserMenuProps> = ({ currentUser }) => {
               <Link
                 href="/login"
                 onClick={() => setIsOpen(false)}
-                className="flex items-center gap-2.5 px-4 py-2 text-zinc-900 hover:bg-zinc-50 font-bold transition"
+                className="flex items-center gap-2.5 px-4 py-2 text-ink hover:bg-surface-field font-bold transition"
               >
-                <FiLogIn className="text-sm text-zinc-500" />
+                <FiLogIn className="text-sm text-ink-muted" />
                 <span>Sign In</span>
               </Link>
 
               <Link
                 href="/register"
                 onClick={() => setIsOpen(false)}
-                className="flex items-center gap-2.5 px-4 py-2 text-zinc-700 hover:bg-zinc-50 font-semibold transition"
+                className="flex items-center gap-2.5 px-4 py-2 text-ink-soft hover:bg-surface-field font-semibold transition"
               >
-                <FiUserPlus className="text-sm text-zinc-400" />
+                <FiUserPlus className="text-sm text-ink-muted" />
                 <span>Create Customer Account</span>
               </Link>
             </>

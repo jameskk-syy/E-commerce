@@ -9,7 +9,7 @@ const Cart = async () => {
   const currentUser = await getCurrentUser();
 
   return (
-    <div className="pt-8">
+    <div className="bg-surface min-h-screen">
       <Container>
         <CartClient currentUser={currentUser!} />
       </Container>

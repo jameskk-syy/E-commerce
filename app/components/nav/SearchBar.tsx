@@ -3,92 +3,37 @@
 import { useRouter } from "next/navigation";
 import queryString from "query-string";
 import { FieldValues, SubmitHandler, useForm } from "react-hook-form";
-import { FiSearch, FiArrowRight } from "react-icons/fi";
+import { FiSearch } from "react-icons/fi";
 
 const SearchBar = () => {
   const router = useRouter();
-
-  const { register, handleSubmit, reset } = useForm<FieldValues>({
-    defaultValues: {
-      searchTerm: "",
-    },
-  });
+  const { register, handleSubmit } = useForm<FieldValues>({ defaultValues: { searchTerm: "" } });
 
   const onSubmit: SubmitHandler<FieldValues> = (data) => {
     if (!data.searchTerm) return router.push("/");
-    const url = queryString.stringifyUrl(
-      {
-        url: "/",
-        query: {
-          searchTerm: data.searchTerm.trim(),
-        },
-      },
-      {
-        skipNull: true,
-      }
+    router.push(
+      queryString.stringifyUrl({ url: "/", query: { searchTerm: data.searchTerm.trim() } }, { skipNull: true })
     );
-
-    router.push(url);
   };
 
   return (
-    <form
-      onSubmit={handleSubmit(onSubmit)}
-      className="relative flex items-center w-full group"
-    >
-      <div className="absolute left-3.5 text-zinc-400 group-focus-within:text-zinc-900 transition pointer-events-none">
-        <FiSearch className="text-sm" />
-      </div>
-
-      <input
-        autoComplete="off"
-        {...register("searchTerm")}
-        type="text"
-        placeholder="Search phones, laptops, audio..."
-        className="
-          w-full
-          py-2.5
-          pl-10
-          pr-12
-          text-xs
-          border
-          border-zinc-200
-          rounded-full
-          bg-zinc-50/80
-          hover:bg-zinc-100/60
-          focus:bg-white
-          text-zinc-900
-          placeholder-zinc-400
-          focus:border-zinc-900
-          focus:ring-2
-          focus:ring-zinc-100
-          focus:outline-none
-          transition-all
-          shadow-2xs
-        "
-      />
-
+    <form onSubmit={handleSubmit(onSubmit)} role="search" className="flex gap-2 w-full">
+      <label className="flex-1 min-w-0 flex items-center gap-2.5 h-[40px] px-3 rounded-[10px] bg-surface-field border border-[#DDE1DF] focus-within:border-brand focus-within:ring-2 focus-within:ring-brand-100">
+        <FiSearch className="text-ink-muted shrink-0" aria-hidden="true" />
+        <span className="sr-only">Search products</span>
+        <input
+          autoComplete="off"
+          {...register("searchTerm")}
+          type="search"
+          placeholder="Search phones, laptops, audio…"
+          className="flex-1 min-w-0 bg-transparent outline-none text-sm text-ink placeholder:text-ink-muted"
+        />
+      </label>
       <button
         type="submit"
-        aria-label="Search"
-        className="
-          absolute
-          right-1.5
-          w-7
-          h-7
-          rounded-full
-          bg-zinc-900
-          hover:bg-indigo-600
-          text-white
-          flex
-          items-center
-          justify-center
-          transition-all
-          shadow-2xs
-          cursor-pointer
-        "
+        className="hidden md:block h-[40px] px-5 rounded-[10px] bg-brand hover:bg-brand-800 text-white text-sm font-bold"
       >
-        <FiArrowRight className="text-xs" />
+        Search
       </button>
     </form>
   );

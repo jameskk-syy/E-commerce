@@ -116,8 +116,8 @@ const LoginForm: React.FC<LoginFormProps> = ({ currentUser }) => {
   if (currentUser) {
     return (
       <div className="flex flex-col items-center justify-center p-8 text-center">
-        <div className="w-10 h-10 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin mb-4"></div>
-        <p className="text-sm font-semibold text-zinc-700">Already signed in. Redirecting...</p>
+        <div className="w-10 h-10 border-4 border-brand border-t-transparent rounded-full animate-spin mb-4"></div>
+        <p className="text-sm font-semibold text-ink-soft">Already signed in. Redirecting...</p>
       </div>
     );
   }
@@ -125,18 +125,18 @@ const LoginForm: React.FC<LoginFormProps> = ({ currentUser }) => {
   return (
     <div className="w-full max-w-md mx-auto p-6 sm:p-8 flex flex-col justify-center">
       {/* Top Brand & Back to Store Link */}
-      <div className="flex items-center justify-between mb-8 pb-4 border-b border-zinc-100">
+      <div className="flex items-center justify-between mb-8 pb-4 border-b border-surface-line">
         <Link href="/" className="flex items-center gap-2 group">
-          <div className="w-7 h-7 rounded-lg bg-zinc-950 text-white flex items-center justify-center font-extrabold text-xs tracking-tighter group-hover:bg-indigo-600 transition">
+          <div className="w-7 h-7 rounded-lg bg-ink text-white flex items-center justify-center font-extrabold text-xs tracking-tighter group-hover:bg-brand transition">
             TH
           </div>
-          <span className="font-extrabold text-base tracking-tight text-zinc-950">
-            tech<span className="text-indigo-600">hub</span>
+          <span className="font-extrabold text-base tracking-tight text-ink">
+            tech<span className="text-brand">hub</span>
           </span>
         </Link>
         <Link
           href="/"
-          className="text-xs font-semibold text-zinc-500 hover:text-zinc-950 transition flex items-center gap-1"
+          className="text-xs font-semibold text-ink-muted hover:text-ink transition flex items-center gap-1"
         >
           <span>Back to store</span>
           <span>&rarr;</span>
@@ -145,28 +145,28 @@ const LoginForm: React.FC<LoginFormProps> = ({ currentUser }) => {
 
       {/* Header */}
       <div className="mb-6">
-        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-bold bg-zinc-100 text-zinc-800 mb-3">
+        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-bold bg-surface-field text-ink mb-3">
           <span>Security Portal</span>
         </div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-zinc-950 tracking-tight">
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
           Welcome back
         </h1>
-        <p className="text-xs sm:text-sm text-zinc-500 mt-1">
+        <p className="text-xs sm:text-sm text-ink-muted mt-1">
           Sign in to track orders, manage your cart, or access the admin console.
         </p>
       </div>
 
       {/* Quick Admin Test Banner */}
-      <div className="mb-5 p-3 rounded-xl bg-zinc-50 border border-zinc-200/80 flex items-center justify-between text-xs">
+      <div className="mb-5 p-3 rounded-xl bg-surface-field border border-surface-line flex items-center justify-between text-xs">
         <div>
-          <span className="font-bold text-zinc-900 block text-[11px]">Admin Credentials</span>
-          <span className="text-zinc-500 text-[11px]">kirugjames@gmail.com</span>
+          <span className="font-bold text-ink block text-[11px]">Admin Credentials</span>
+          <span className="text-ink-muted text-[11px]">kirugjames@gmail.com</span>
         </div>
         <div className="flex items-center gap-1.5">
           <button
             type="button"
             onClick={fillAdminCredentials}
-            className="px-2.5 py-1 rounded-lg bg-white border border-zinc-300 hover:border-zinc-400 font-bold text-zinc-700 text-[11px] transition shadow-2xs"
+            className="px-2.5 py-1 rounded-lg bg-white border border-surface-border hover:border-ink-muted font-bold text-ink-soft text-[11px] transition shadow-2xs"
           >
             Fill Login
           </button>
@@ -174,7 +174,7 @@ const LoginForm: React.FC<LoginFormProps> = ({ currentUser }) => {
             type="button"
             onClick={handleSendOtp}
             disabled={otpLoading}
-            className="px-2.5 py-1 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-700 hover:bg-indigo-100 font-bold text-[11px] transition inline-flex items-center gap-1 shadow-2xs"
+            className="px-2.5 py-1 rounded-lg bg-brand-50 border border-brand-200 text-brand hover:bg-brand-100 font-bold text-[11px] transition inline-flex items-center gap-1 shadow-2xs"
           >
             <FiShield className="text-xs" />
             <span>{otpLoading ? "Sending..." : "Send OTP"}</span>
@@ -192,10 +192,10 @@ const LoginForm: React.FC<LoginFormProps> = ({ currentUser }) => {
           px-4
           rounded-xl
           border
-          border-zinc-200
-          hover:border-zinc-400
+          border-surface-line
+          hover:border-ink-muted
           bg-white
-          text-zinc-800
+          text-ink
           text-xs
           font-bold
           transition
@@ -213,8 +213,8 @@ const LoginForm: React.FC<LoginFormProps> = ({ currentUser }) => {
 
       {/* Divider */}
       <div className="relative flex items-center justify-center mb-5">
-        <div className="border-t border-zinc-200 w-full"></div>
-        <span className="bg-white px-3 text-[11px] uppercase tracking-wider text-zinc-400 font-semibold absolute">
+        <div className="border-t border-surface-line w-full"></div>
+        <span className="bg-white px-3 text-[11px] uppercase tracking-wider text-ink-muted font-semibold absolute">
           or with email
         </span>
       </div>
@@ -223,11 +223,11 @@ const LoginForm: React.FC<LoginFormProps> = ({ currentUser }) => {
       <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
         {/* Email Input */}
         <div>
-          <label className="text-xs font-semibold text-zinc-700 block mb-1.5">
+          <label className="text-xs font-semibold text-ink-soft block mb-1.5">
             Email address
           </label>
           <div className="relative flex items-center">
-            <FiMail className="absolute left-3.5 text-zinc-400 text-sm pointer-events-none" />
+            <FiMail className="absolute left-3.5 text-ink-muted text-sm pointer-events-none" />
             <input
               id="email"
               type="email"
@@ -243,15 +243,15 @@ const LoginForm: React.FC<LoginFormProps> = ({ currentUser }) => {
                 border
                 rounded-xl
                 bg-white
-                text-zinc-900
-                placeholder-zinc-400
+                text-ink
+                placeholder-ink-muted
                 focus:outline-none
                 focus:ring-2
                 transition
                 ${
                   errors.email
                     ? "border-rose-400 focus:ring-rose-200"
-                    : "border-zinc-200 focus:border-zinc-900 focus:ring-zinc-100"
+                    : "border-surface-line focus:border-ink focus:ring-surface-field"
                 }
               `}
             />
@@ -266,21 +266,21 @@ const LoginForm: React.FC<LoginFormProps> = ({ currentUser }) => {
         {/* Password Input */}
         <div>
           <div className="flex items-center justify-between mb-1.5">
-            <label className="text-xs font-semibold text-zinc-700 block">
+            <label className="text-xs font-semibold text-ink-soft block">
               Password
             </label>
             <button
               type="button"
               onClick={handleSendOtp}
               disabled={otpLoading}
-              className="text-[11px] text-indigo-600 hover:text-indigo-800 font-semibold transition inline-flex items-center gap-1"
+              className="text-[11px] text-brand hover:text-brand-800 font-semibold transition inline-flex items-center gap-1"
             >
               <FiShield />
               <span>{otpLoading ? "Sending OTP..." : "Sign in with OTP instead"}</span>
             </button>
           </div>
           <div className="relative flex items-center">
-            <FiLock className="absolute left-3.5 text-zinc-400 text-sm pointer-events-none" />
+            <FiLock className="absolute left-3.5 text-ink-muted text-sm pointer-events-none" />
             <input
               id="password"
               type={showPassword ? "text" : "password"}
@@ -296,22 +296,22 @@ const LoginForm: React.FC<LoginFormProps> = ({ currentUser }) => {
                 border
                 rounded-xl
                 bg-white
-                text-zinc-900
-                placeholder-zinc-400
+                text-ink
+                placeholder-ink-muted
                 focus:outline-none
                 focus:ring-2
                 transition
                 ${
                   errors.password
                     ? "border-rose-400 focus:ring-rose-200"
-                    : "border-zinc-200 focus:border-zinc-900 focus:ring-zinc-100"
+                    : "border-surface-line focus:border-ink focus:ring-surface-field"
                 }
               `}
             />
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3.5 text-zinc-400 hover:text-zinc-600 transition"
+              className="absolute right-3.5 text-ink-muted hover:text-ink-soft transition"
               aria-label="Toggle password visibility"
             >
               {showPassword ? (
@@ -337,8 +337,8 @@ const LoginForm: React.FC<LoginFormProps> = ({ currentUser }) => {
             py-3
             px-4
             rounded-xl
-            bg-zinc-950
-            hover:bg-zinc-800
+            bg-ink
+            hover:bg-ink
             text-white
             text-xs
             font-bold
@@ -360,9 +360,9 @@ const LoginForm: React.FC<LoginFormProps> = ({ currentUser }) => {
       </form>
 
       {/* Footer link */}
-      <p className="text-center text-xs text-zinc-500 mt-6">
+      <p className="text-center text-xs text-ink-muted mt-6">
         Don&apos;t have an account yet?{" "}
-        <Link href="/register" className="text-indigo-600 font-bold hover:underline">
+        <Link href="/register" className="text-brand font-bold hover:underline">
           Create one now
         </Link>
       </p>

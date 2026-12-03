@@ -99,8 +99,8 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ currentUser }) => {
   if (currentUser) {
     return (
       <div className="flex flex-col items-center justify-center p-8 text-center">
-        <div className="w-10 h-10 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin mb-4"></div>
-        <p className="text-sm font-semibold text-zinc-700">Already signed in. Redirecting...</p>
+        <div className="w-10 h-10 border-4 border-brand border-t-transparent rounded-full animate-spin mb-4"></div>
+        <p className="text-sm font-semibold text-ink-soft">Already signed in. Redirecting...</p>
       </div>
     );
   }
@@ -108,18 +108,18 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ currentUser }) => {
   return (
     <div className="w-full max-w-md mx-auto p-6 sm:p-8 flex flex-col justify-center">
       {/* Top Brand & Back to Store Link */}
-      <div className="flex items-center justify-between mb-8 pb-4 border-b border-zinc-100">
+      <div className="flex items-center justify-between mb-8 pb-4 border-b border-surface-line">
         <Link href="/" className="flex items-center gap-2 group">
-          <div className="w-7 h-7 rounded-lg bg-zinc-950 text-white flex items-center justify-center font-extrabold text-xs tracking-tighter group-hover:bg-indigo-600 transition">
+          <div className="w-7 h-7 rounded-lg bg-ink text-white flex items-center justify-center font-extrabold text-xs tracking-tighter group-hover:bg-brand transition">
             TH
           </div>
-          <span className="font-extrabold text-base tracking-tight text-zinc-950">
-            tech<span className="text-indigo-600">hub</span>
+          <span className="font-extrabold text-base tracking-tight text-ink">
+            tech<span className="text-brand">hub</span>
           </span>
         </Link>
         <Link
           href="/"
-          className="text-xs font-semibold text-zinc-500 hover:text-zinc-950 transition flex items-center gap-1"
+          className="text-xs font-semibold text-ink-muted hover:text-ink transition flex items-center gap-1"
         >
           <span>Back to store</span>
           <span>&rarr;</span>
@@ -128,14 +128,14 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ currentUser }) => {
 
       {/* Header */}
       <div className="mb-6">
-        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-bold bg-zinc-100 text-zinc-800 mb-3">
+        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-bold bg-surface-field text-ink mb-3">
           <span>Customer Registration</span>
         </div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-zinc-950 tracking-tight">
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
           Create an Account
         </h1>
-        <p className="text-xs sm:text-sm text-zinc-500 mt-1">
-          Join TechHub to track your orders, receive M-Pesa payment receipts, and manage your deliveries.
+        <p className="text-xs sm:text-sm text-ink-muted mt-1">
+          Join Brooklyn Hub to track your orders, receive M-Pesa payment receipts, and manage your deliveries.
         </p>
       </div>
 
@@ -149,10 +149,10 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ currentUser }) => {
           px-4
           rounded-xl
           border
-          border-zinc-200
-          hover:border-zinc-400
+          border-surface-line
+          hover:border-ink-muted
           bg-white
-          text-zinc-800
+          text-ink
           text-xs
           font-bold
           transition
@@ -170,8 +170,8 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ currentUser }) => {
 
       {/* Divider */}
       <div className="relative flex items-center justify-center mb-5">
-        <div className="border-t border-zinc-200 w-full"></div>
-        <span className="bg-white px-3 text-[11px] uppercase tracking-wider text-zinc-400 font-semibold absolute">
+        <div className="border-t border-surface-line w-full"></div>
+        <span className="bg-white px-3 text-[11px] uppercase tracking-wider text-ink-muted font-semibold absolute">
           or register with email
         </span>
       </div>
@@ -180,11 +180,11 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ currentUser }) => {
       <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
         {/* Full Name Input */}
         <div>
-          <label className="text-xs font-semibold text-zinc-700 block mb-1.5">
+          <label className="text-xs font-semibold text-ink-soft block mb-1.5">
             Full name
           </label>
           <div className="relative flex items-center">
-            <FiUser className="absolute left-3.5 text-zinc-400 text-sm pointer-events-none" />
+            <FiUser className="absolute left-3.5 text-ink-muted text-sm pointer-events-none" />
             <input
               id="name"
               type="text"
@@ -200,15 +200,15 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ currentUser }) => {
                 border
                 rounded-xl
                 bg-white
-                text-zinc-900
-                placeholder-zinc-400
+                text-ink
+                placeholder-ink-muted
                 focus:outline-none
                 focus:ring-2
                 transition
                 ${
                   errors.name
                     ? "border-rose-400 focus:ring-rose-200"
-                    : "border-zinc-200 focus:border-zinc-900 focus:ring-zinc-100"
+                    : "border-surface-line focus:border-ink focus:ring-surface-field"
                 }
               `}
             />
@@ -222,11 +222,11 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ currentUser }) => {
 
         {/* Email Input */}
         <div>
-          <label className="text-xs font-semibold text-zinc-700 block mb-1.5">
+          <label className="text-xs font-semibold text-ink-soft block mb-1.5">
             Email address
           </label>
           <div className="relative flex items-center">
-            <FiMail className="absolute left-3.5 text-zinc-400 text-sm pointer-events-none" />
+            <FiMail className="absolute left-3.5 text-ink-muted text-sm pointer-events-none" />
             <input
               id="email"
               type="email"
@@ -248,15 +248,15 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ currentUser }) => {
                 border
                 rounded-xl
                 bg-white
-                text-zinc-900
-                placeholder-zinc-400
+                text-ink
+                placeholder-ink-muted
                 focus:outline-none
                 focus:ring-2
                 transition
                 ${
                   errors.email
                     ? "border-rose-400 focus:ring-rose-200"
-                    : "border-zinc-200 focus:border-zinc-900 focus:ring-zinc-100"
+                    : "border-surface-line focus:border-ink focus:ring-surface-field"
                 }
               `}
             />
@@ -271,17 +271,17 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ currentUser }) => {
         {/* Kenyan Phone Number Input with +254 Mask */}
         <div>
           <div className="flex items-center justify-between mb-1.5">
-            <label className="text-xs font-semibold text-zinc-700 block">
+            <label className="text-xs font-semibold text-ink-soft block">
               M-Pesa Phone Number
             </label>
-            <span className="text-[11px] text-zinc-400">For M-Pesa & Order Delivery</span>
+            <span className="text-[11px] text-ink-muted">For M-Pesa & Order Delivery</span>
           </div>
           <div className="relative flex items-center">
             {/* +254 Mask Badge */}
             <div className="absolute left-3 flex items-center gap-1.5 pointer-events-none">
               <span className="text-sm">🇰🇪</span>
-              <span className="text-xs font-bold text-zinc-700 font-mono">+254</span>
-              <span className="text-zinc-300">|</span>
+              <span className="text-xs font-bold text-ink-soft font-mono">+254</span>
+              <span className="text-ink-mist">|</span>
             </div>
 
             <input
@@ -301,31 +301,31 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ currentUser }) => {
                 font-mono
                 tracking-wider
                 border
-                border-zinc-200
+                border-surface-line
                 rounded-xl
                 bg-white
-                text-zinc-900
-                placeholder-zinc-400
-                focus:border-zinc-900
+                text-ink
+                placeholder-ink-muted
+                focus:border-ink
                 focus:ring-2
-                focus:ring-zinc-100
+                focus:ring-surface-field
                 focus:outline-none
                 transition
               "
             />
           </div>
-          <p className="text-[11px] text-zinc-400 mt-1">
+          <p className="text-[11px] text-ink-muted mt-1">
             Example: Enter 712345678 (formatted as +254 712 345 678)
           </p>
         </div>
 
         {/* Password Input */}
         <div>
-          <label className="text-xs font-semibold text-zinc-700 block mb-1.5">
+          <label className="text-xs font-semibold text-ink-soft block mb-1.5">
             Password
           </label>
           <div className="relative flex items-center">
-            <FiLock className="absolute left-3.5 text-zinc-400 text-sm pointer-events-none" />
+            <FiLock className="absolute left-3.5 text-ink-muted text-sm pointer-events-none" />
             <input
               id="password"
               type={showPassword ? "text" : "password"}
@@ -347,22 +347,22 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ currentUser }) => {
                 border
                 rounded-xl
                 bg-white
-                text-zinc-900
-                placeholder-zinc-400
+                text-ink
+                placeholder-ink-muted
                 focus:outline-none
                 focus:ring-2
                 transition
                 ${
                   errors.password
                     ? "border-rose-400 focus:ring-rose-200"
-                    : "border-zinc-200 focus:border-zinc-900 focus:ring-zinc-100"
+                    : "border-surface-line focus:border-ink focus:ring-surface-field"
                 }
               `}
             />
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3.5 text-zinc-400 hover:text-zinc-600 transition"
+              className="absolute right-3.5 text-ink-muted hover:text-ink-soft transition"
               aria-label="Toggle password visibility"
             >
               {showPassword ? (
@@ -388,8 +388,8 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ currentUser }) => {
             py-3
             px-4
             rounded-xl
-            bg-zinc-950
-            hover:bg-zinc-800
+            bg-ink
+            hover:bg-ink
             text-white
             text-xs
             font-bold
@@ -411,9 +411,9 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ currentUser }) => {
       </form>
 
       {/* Footer link */}
-      <p className="text-center text-xs text-zinc-500 mt-6">
+      <p className="text-center text-xs text-ink-muted mt-6">
         Already have an account?{" "}
-        <Link href="/login" className="text-indigo-600 font-bold hover:underline">
+        <Link href="/login" className="text-brand font-bold hover:underline">
           Sign in
         </Link>
       </p>

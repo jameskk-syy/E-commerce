@@ -72,7 +72,7 @@ const CheckOutForm: React.FC<CheckOutFormProps> = ({
         </div>
       </div>
       <PaymentElement id="payment-element" options={{ layout: "tabs" }} />
-      <div className="py-4 text-center text-slate-700 text-xl font-semibold">
+      <div className="py-4 text-center text-ink-soft text-xl font-semibold">
         Total : {formatedPrice}
       </div>
       <Button

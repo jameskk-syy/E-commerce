@@ -75,7 +75,7 @@ export async function POST(request: Request) {
     await sendOtpEmail({
       email: normalizedEmail,
       code,
-      subject: `TechHub Security: Your 6-digit verification code is ${code}`,
+      subject: `Brooklyn Hub Security: Your 6-digit verification code is ${code}`,
     });
 
     return NextResponse.json({

@@ -2,7 +2,7 @@
 set -e
 
 # ==============================================================================
-# TechHub Automatic Ubuntu Server Deployment Script
+# Brooklyn Hub Automatic Ubuntu Server Deployment Script
 # Target Server: 194.163.168.86 (Ubuntu 20.04/22.04/24.04 LTS)
 # ==============================================================================
 
@@ -13,7 +13,7 @@ REPO_URL="https://github.com/jameskk-syy/E-commerce.git"
 APP_DIR="/var/www/tech-hub"
 
 echo "=========================================================="
-echo " Starting TechHub Deployment on $SERVER_IP..."
+echo " Starting Brooklyn Hub Deployment on $SERVER_IP..."
 echo "=========================================================="
 
 # 1. Update and install prerequisites
@@ -85,7 +85,7 @@ SMTP_HOST="smtp.gmail.com"
 SMTP_PORT="587"
 SMTP_USER="kirugjames@gmail.com"
 SMTP_PASS=""
-SMTP_FROM="\"TechHub Security\" <kirugjames@gmail.com>"
+SMTP_FROM="\"Brooklyn Hub Security\" <kirugjames@gmail.com>"
 EOF
 
 chmod 600 "$APP_DIR/.env"
@@ -150,7 +150,7 @@ ufw allow OpenSSH || true
 ufw allow 'Nginx Full' || true
 
 echo "=========================================================="
-echo " 🎉 TechHub Deployment Completed Successfully!"
+echo " 🎉 Brooklyn Hub Deployment Completed Successfully!"
 echo " Visit your site: http://$SERVER_IP"
 echo " Admin portal:    http://$SERVER_IP/login"
 echo " Admin Email:     kirugjames@gmail.com"

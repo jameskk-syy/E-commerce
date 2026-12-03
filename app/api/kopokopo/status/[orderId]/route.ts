@@ -12,10 +12,6 @@ export async function GET(
 ) {
   try {
     const currentUser = await getCurrentUser();
-    if (!currentUser) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
-
     const { orderId } = params;
 
     if (!orderId) {
@@ -31,10 +27,22 @@ export async function GET(
         currency: true,
         mpesaReceipt: true,
         paymentMethod: true,
+        userId: true,
       },
     });
 
     if (!order) {
+      return NextResponse.json({ error: "Order not found" }, { status: 404 });
+    }
+
+    // Guest orders (no userId) are readable by their unguessable order ID, so
+    // guest checkout can poll. Orders tied to an account are only visible to
+    // that account or an admin.
+    if (
+      order.userId &&
+      order.userId !== currentUser?.id &&
+      currentUser?.role !== "ADMIN"
+    ) {
       return NextResponse.json({ error: "Order not found" }, { status: 404 });
     }
 
